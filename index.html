@@ -1,0 +1,2806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>茗苔坞 · 大宋风雅 · 岁末礼茶与十二雅匣双卷特展</title>
+<meta name="description" content="茗苔坞岁末礼茶与十二雅匣图文选集；可按茶类、赠礼对象与展厅浏览，查看每款图文详情。">
+<meta name="theme-color" content="#f3eee4">
+<script>window.PUBLIC_SHOWROOM_ONLY = true;</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="茗苔坞">
+<meta property="og:title" content="茗苔坞 · 岁末礼茶与十二雅匣">
+<meta property="og:description" content="28 款岁末礼茶与 12 款宋韵雅匣，完整图文导览与选品清单。">
+<meta property="og:url" content="https://zxc653938170-bit.github.io/mingtaiwu-gift-guide/">
+<meta property="og:image" content="https://zxc653938170-bit.github.io/mingtaiwu-gift-guide/share-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wall: #f3eee4;
+  --surface: #fbf8f1;
+  --ink: #1e1b17;
+  --ink-soft: #433c34;
+  --muted: #7c7265;
+  --bronze: #9c7943;
+  --bronze-dim: rgba(156, 121, 67, 0.30);
+  --verm: #9a2e1f;
+  --line: rgba(30, 27, 23, 0.085);
+  --line-strong: rgba(30, 27, 23, 0.17);
+
+  --dark-bg: #1b1713;
+  --dark-card: #25201b;
+  --dark-gold: #d9b97e;
+
+  --font-shoujin: 'ZCOOL XiaoWei', 'Noto Serif SC', 'Songti SC', serif;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --font-callig: 'Ma Shan Zheng', 'ZCOOL XiaoWei', serif;
+  --font-display: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.shoujin {
+  font-family: var(--font-shoujin);
+  font-weight: 400;
+  display: inline-block;
+  transform: scaleX(0.93);
+  transform-origin: left center;
+}
+.shoujin-center {
+  font-family: var(--font-shoujin);
+  font-weight: 400;
+  display: inline-block;
+  transform: scaleX(0.93);
+  transform-origin: center center;
+}
+.hidden { display: none !important; }
+
+/* =====================================================
+   0. 隐逸可隐藏「宋式导览牙签」浮钮 + 折叠筛选折页
+   ===================================================== */
+.guide-fab {
+  position: fixed;
+  top: 20px;
+  right: 26px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(251, 248, 241, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(156, 121, 67, 0.44);
+  color: var(--ink);
+  font-family: var(--font-shoujin);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  padding: 8px 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgba(28, 22, 14, 0.18);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.guide-fab.slim { padding: 7px 13px; background: rgba(251, 248, 241, 0.76); opacity: 0.9; }
+.guide-fab:hover { opacity: 1; background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.guide-fab .fab-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--verm); display: none; }
+.guide-fab.has-filter .fab-dot { display: inline-block; }
+
+.guide-backdrop {
+  position: fixed; inset: 0; background: rgba(20, 17, 14, 0.38); backdrop-filter: blur(4px);
+  z-index: 38; opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+}
+.guide-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.guide-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(410px, 92vw);
+  background: var(--surface); border-left: 1px solid rgba(156, 121, 67, 0.34);
+  box-shadow: -20px 0 60px rgba(18, 14, 10, 0.22); z-index: 39;
+  transform: translateX(104%); transition: transform 0.36s cubic-bezier(0.2, 0.82, 0.2, 1);
+  display: flex; flex-direction: column; padding: 28px 28px 32px; overflow-y: auto;
+}
+.guide-drawer.open { transform: translateX(0); }
+.gd-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line-strong); margin-bottom: 22px; }
+.gd-title { font-family: var(--font-shoujin); font-size: 18px; letter-spacing: 0.2em; color: var(--ink); }
+.gd-close { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.1em; padding: 5px 12px; cursor: pointer; }
+.gd-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.gd-block { margin-bottom: 24px; }
+.gd-label { font-size: 11.5px; letter-spacing: 0.2em; color: var(--bronze); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.gd-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.gd-halls { display: flex; flex-direction: column; gap: 8px; }
+.j-btn {
+  appearance: none; width: 100%; display: flex; align-items: baseline; justify-content: space-between;
+  border: 1px solid var(--line-strong); background: var(--wall); color: var(--ink);
+  font-family: var(--font-serif); font-size: 13.5px; padding: 10px 14px; cursor: pointer; transition: all 0.2s;
+}
+.j-btn span.j-range { font-family: var(--font-display); font-size: 13.5px; color: var(--bronze); }
+.j-btn:hover, .j-btn.spy-active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.j-btn:hover span.j-range, .j-btn.spy-active span.j-range { color: var(--dark-gold); }
+.gd-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.f-btn { appearance: none; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); font-size: 13px; font-family: var(--font-serif); padding: 6px 12px; cursor: pointer; transition: all 0.2s; }
+.f-btn:hover { border-color: var(--bronze); color: var(--ink); }
+.f-btn.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.f-btn .cnt { font-family: var(--font-display); font-size: 12px; opacity: 0.68; margin-left: 4px; }
+.gd-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+.reset-btn { border: none; background: none; color: var(--verm); font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: var(--font-serif); }
+.active-filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; background: var(--surface); border: 1px solid rgba(156, 121, 67, 0.34); font-size: 13px; color: var(--ink-soft); }
+
+/* =====================================================
+   1. 宋韵双卷序厅（文会点茶长卷 / 清明茶肆长卷 一键无缝切换）
+   ===================================================== */
+.hero-scroll-stage {
+  position: relative;
+  z-index: 1;
+  background: var(--wall);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(156, 121, 67, 0.26);
+}
+.hero-scroll-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.38;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.45s ease;
+}
+.hero-scroll-bg.tea-mural { background-image: url("./images/ac4b7f5e297d6f71b157001a57461bafcb97b8972c9bb51c24631def1ba64d9d.jpg"); }
+.hero-scroll-bg.box-mural { background-image: url("./images/78dce73e94f8853b8e84d113b658bf515c19aa79074d37f344924e2fcf368008.jpg"); }
+.hero-scroll-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(243, 238, 228, 0.94) 0%, rgba(243, 238, 228, 0.70) 42%, rgba(243, 238, 228, 0.24) 76%, rgba(243, 238, 228, 0.90) 100%),
+    linear-gradient(90deg, rgba(243, 238, 228, 0.85) 0%, transparent 24%, transparent 76%, rgba(243, 238, 228, 0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* 序厅顶部的宋式双卷切换器（居中雅签，绝不与导览浮钮冲突） */
+.volume-bar {
+  padding-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+.volume-switch {
+  display: inline-flex;
+  background: rgba(251, 248, 241, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(156, 121, 67, 0.42);
+  padding: 4px;
+  gap: 4px;
+  box-shadow: 0 10px 28px -14px rgba(34, 26, 16, 0.2);
+}
+.vol-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-shoujin);
+  font-size: 14.5px;
+  letter-spacing: 0.16em;
+  padding: 8px 22px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.vol-btn:hover { color: var(--ink); }
+.vol-btn.active {
+  background: var(--ink);
+  color: var(--surface);
+}
+.vol-btn .v-sub {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  opacity: 0.72;
+  margin-left: 6px;
+}
+
+header.museum-hero {
+  padding: 50px 0 86px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: 54px;
+  align-items: center;
+}
+
+.hero-left { display: flex; align-items: flex-start; gap: 24px; }
+.hero-seal-col { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 8px; }
+.song-seal {
+  writing-mode: vertical-rl; font-family: var(--font-shoujin); font-size: 13px; letter-spacing: 0.34em;
+  color: var(--verm); border: 1.5px solid rgba(154, 46, 31, 0.58); padding: 9px 5px 6px;
+  line-height: 1.15; background: rgba(251, 248, 241, 0.82);
+}
+.seal-line { width: 1px; height: 60px; background: linear-gradient(180deg, rgba(156, 121, 67, 0.6), transparent); }
+.hero-copy { min-width: 0; }
+.hero-kicker { font-family: var(--font-display); font-size: 12.5px; letter-spacing: 0.28em; color: var(--bronze); text-transform: uppercase; margin-bottom: 14px; }
+.hero-title { font-size: 60px; letter-spacing: 0.22em; line-height: 1.12; color: var(--ink); margin-bottom: 14px; }
+.hero-poetic-line { font-family: var(--font-shoujin); font-size: 15px; letter-spacing: 0.24em; color: var(--verm); margin-bottom: 20px; }
+.hero-sub {
+  font-size: 14.5px; line-height: 2.05; color: var(--ink-soft); font-weight: 400; max-width: 500px;
+  background: rgba(243, 238, 228, 0.64); padding: 12px 16px; border-left: 2px solid var(--bronze);
+}
+.hero-sub strong { font-weight: 500; color: var(--ink); border-bottom: 1px solid rgba(156, 121, 67, 0.52); }
+
+.hero-index-stele {
+  background: rgba(251, 248, 241, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(156, 121, 67, 0.34);
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px -24px rgba(34, 26, 16, 0.22);
+}
+.stele-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); margin-bottom: 4px; }
+.stele-label { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.24em; color: var(--bronze); }
+.stele-sub { font-size: 12px; color: var(--muted); letter-spacing: 0.14em; }
+.stele-row {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) 84px; align-items: baseline; gap: 14px;
+  padding: 11px 4px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.2s, padding-left 0.22s;
+}
+.stele-row:last-child { border-bottom: none; }
+.stele-row:hover { background: rgba(156, 121, 67, 0.08); padding-left: 10px; }
+.sr-name { font-family: var(--font-shoujin); font-size: 15.5px; color: var(--ink); letter-spacing: 0.08em; white-space: nowrap; }
+.sr-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.sr-price { font-family: var(--font-display); font-size: 14.5px; font-weight: 500; color: var(--bronze); text-align: right; white-space: nowrap; }
+
+/* =====================================================
+   2. 统一宋式展厅空间体系（茶礼五厅 & 雅匣四厅共享同一美学语法）
+   ===================================================== */
+section.hall-band {
+  padding: 88px 0 94px;
+  scroll-margin-top: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hall-ghost-art {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: multiply;
+}
+.hall-ghost-art-2 {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: multiply;
+}
+
+/* 浅宣定窑展厅 */
+section.hall-band.tone-ivory { background: var(--wall); }
+/* 汝窑天青金丝铁线开片釉面展厅 */
+section.hall-band.tone-celadon { background-color: #e6ece5; }
+section.hall-band.tone-celadon::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("./images/857f718e6dca4788ffe7568ed8e2b8774b86aefed7a6a8a9f3c6c8072380bd40.jpg");
+  background-size: 520px 520px; background-repeat: repeat;
+  opacity: 0.34; pointer-events: none; z-index: 0;
+}
+/* 澄心堂旧宣暖壁展厅 */
+section.hall-band.tone-xuan { background: linear-gradient(180deg, #eee4d4 0%, #e8dcc8 100%); padding-bottom: 84px; }
+
+/* 深檀黑漆 · 苏州宋锦八达晕织金殿堂 */
+section.hall-band.tone-dark {
+  background-color: var(--dark-bg);
+  color: #f2ece2;
+  padding-top: 52px;
+  padding-bottom: 72px;
+}
+section.hall-band.tone-dark::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("./images/08f16f7b7e389597eda8661e8a7bf1f660fcd2d66384a6cd4cbfb98dd4c7fcec.jpg");
+  background-size: 460px 460px; background-repeat: repeat;
+  opacity: 0.26; pointer-events: none; z-index: 0;
+}
+section.hall-band.tone-dark::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 75% 42% at 50% 0%, rgba(120, 92, 54, 0.18), rgba(27, 23, 19, 0.56) 75%);
+  pointer-events: none; z-index: 0;
+}
+section.hall-band.tone-dark + section.hall-band.tone-dark {
+  border-top: 1px solid rgba(217, 185, 126, 0.16);
+}
+
+/* 各展厅不经意浮现的宋代名画影画定位 */
+.ghost-wentong {
+  right: -1%; top: 10px; width: min(680px, 60vw); height: 480px;
+  background-image: url("./images/4e99061202862adfd0da7bab9cfe31c91d5fcbb91f9846a70ab3827ffeeed884.jpg"); background-position: right top; opacity: 0.44;
+  -webkit-mask-image: radial-gradient(ellipse 74% 80% at 84% 38%, #000 32%, transparent 82%);
+  mask-image: radial-gradient(ellipse 74% 80% at 84% 38%, #000 32%, transparent 82%);
+}
+.ghost-orchid {
+  left: 0; bottom: -10px; width: min(680px, 60vw); height: 420px;
+  background-image: url("./images/5f1394c0bb4f7d04b78702e175e1492ae74d34b2396293ca44b57603c982e527.jpg"); background-position: left bottom; opacity: 0.46;
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 24% 72%, #000 28%, transparent 74%);
+  mask-image: radial-gradient(ellipse 68% 72% at 24% 72%, #000 28%, transparent 74%);
+}
+.ghost-mayuan {
+  right: -2%; bottom: -24px; width: min(760px, 68vw); height: 430px;
+  background-image: url("./images/a1c8ac90b6ebdb30f2766bdc2930384f36e79de2df5d187c4ba1aadee9cf825c.jpg"); background-position: right bottom; opacity: 0.54;
+  -webkit-mask-image: radial-gradient(ellipse 80% 82% at 84% 78%, #000 32%, transparent 82%);
+  mask-image: radial-gradient(ellipse 80% 82% at 84% 78%, #000 32%, transparent 82%);
+}
+.ghost-gongbi {
+  right: 0; top: -10px; width: min(600px, 54vw); height: 450px;
+  background-image: url("./images/1e891fe64a37cd82c852ecfb27f1bceaf2524325897f7d05947f2e9675bf339b.jpg"); background-position: right top; opacity: 0.40;
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 78% 28%, #000 28%, transparent 80%);
+  mask-image: radial-gradient(ellipse 76% 78% at 78% 28%, #000 28%, transparent 80%);
+}
+.ghost-guoxi {
+  left: -3%; bottom: -16px; width: min(800px, 70vw); height: 460px;
+  background-image: url("./images/62d09ef00e37ac25583e45144c61e1c9f9119b557dd26c2fc4451a5ef60765a4.jpg"); background-position: left bottom; opacity: 0.44;
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 20% 76%, #000 30%, transparent 82%);
+  mask-image: radial-gradient(ellipse 78% 82% at 20% 76%, #000 30%, transparent 82%);
+}
+
+/* 过厅暗渡：北宋暗金青绿《千里江山图》长卷廊道 */
+.hall-corridor {
+  position: relative;
+  min-height: 310px;
+  background-color: var(--dark-bg);
+  background-image: url("./images/68a6245abf585d1e3b7d09c385d65f39098305858a4902c5bc2725cd1790c78f.jpg");
+  background-size: cover;
+  background-position: center center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 76px 24px; text-align: center; overflow: hidden;
+}
+.hall-corridor::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #e8dcc8 0%, rgba(27, 23, 19, 0.56) 24%, rgba(27, 23, 19, 0.34) 55%, var(--dark-bg) 100%);
+  pointer-events: none;
+}
+.corridor-content {
+  position: relative; z-index: 2;
+  background: rgba(24, 20, 16, 0.54); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(217, 185, 126, 0.36); padding: 22px 40px;
+}
+.corridor-quote { font-size: 22px; letter-spacing: 0.28em; color: #f6efe2; }
+.corridor-sub { margin-top: 8px; font-family: var(--font-display); font-size: 11.5px; letter-spacing: 0.28em; color: rgba(217, 185, 126, 0.86); text-transform: uppercase; }
+
+.hall-inner { position: relative; z-index: 2; max-width: 1300px; margin: 0 auto; padding: 0 48px; }
+
+.sec-head {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
+  gap: 16px 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line-strong); margin-bottom: 44px;
+}
+.tone-dark .sec-head { border-bottom-color: rgba(217, 185, 126, 0.26); }
+.sec-head-left { display: flex; align-items: center; gap: 18px; }
+.sec-vert-tag {
+  writing-mode: vertical-rl; font-family: var(--font-shoujin); font-size: 12px; letter-spacing: 0.28em;
+  color: var(--verm); border-right: 1px solid var(--bronze-dim); padding-right: 10px; line-height: 1.2;
+}
+.tone-dark .sec-vert-tag { color: var(--dark-gold); border-right-color: rgba(217, 185, 126, 0.35); }
+.sec-title-col { display: flex; flex-direction: column; gap: 6px; }
+.sec-head h2 { font-size: 34px; letter-spacing: 0.2em; color: var(--ink); }
+.tone-dark .sec-head h2 { color: #f6efe4; }
+.sec-sub { font-size: 13.5px; color: var(--ink-soft); opacity: 0.84; letter-spacing: 0.06em; }
+.tone-dark .sec-sub { color: rgba(242, 236, 226, 0.72); opacity: 1; }
+.sec-price-range { font-family: var(--font-display); font-size: 17px; letter-spacing: 0.16em; color: var(--muted); white-space: nowrap; }
+.tone-dark .sec-price-range { color: rgba(217, 185, 126, 0.88); }
+
+/* =====================================================
+   3. 严格一行三列 · 宋代册页装裱统一展卡（茶礼 & 雅匣同源同骨）
+   ===================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+/* 伍档岁寒藏茶（1款）：严格与三列卡片同宽居中陈列 */
+.gallery-grid.single-center > .artifact-card {
+  grid-column: 2 / 3;
+}
+
+.artifact-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: rgba(251, 248, 241, 0.94);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(156, 121, 67, 0.18);
+  box-shadow: 0 12px 30px -22px rgba(34, 26, 16, 0.24);
+  padding: 18px 16px 18px;
+  transition: transform 0.52s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.42s ease, border-color 0.35s ease, opacity 0.6s ease;
+}
+.artifact-card.reveal-pending { opacity: 0; transform: translateY(16px); }
+.artifact-card.reveal-in { opacity: 1; transform: translateY(0); }
+.artifact-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(156, 121, 67, 0.54);
+  box-shadow: 0 22px 46px -22px rgba(34, 26, 16, 0.32);
+}
+
+.tone-dark .artifact-card {
+  background: rgba(37, 32, 27, 0.92);
+  border-color: rgba(217, 185, 126, 0.22);
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+}
+.tone-dark .artifact-card:hover {
+  border-color: rgba(217, 185, 126, 0.58);
+  box-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.86);
+}
+
+.card-brow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 11px; letter-spacing: 0.15em; color: var(--muted); }
+.tone-dark .card-brow { color: rgba(242, 236, 226, 0.58); }
+.cb-no { font-family: var(--font-display); font-size: 12.5px; letter-spacing: 0.12em; }
+.cb-color { display: inline-flex; align-items: center; gap: 6px; }
+.cb-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(30, 27, 23, 0.14); }
+.tone-dark .cb-dot { border-color: rgba(255, 255, 255, 0.38); }
+
+/* 雅匣 1:1 画窗 */
+.photo-frame { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid rgba(156, 121, 67, 0.2); }
+.tone-dark .photo-frame { border-color: rgba(217, 185, 126, 0.24); }
+.photo-frame img { width: 100%; height: 100%; display: block; transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease; }
+.artifact-card:hover .photo-frame img { transform: scale(1.038); }
+.photo-frame.soft-vignette::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 76% 76% at 50% 50%, transparent 56%, rgba(48, 38, 26, 0.10) 100%);
+  pointer-events: none;
+}
+
+/* 茶礼宋式宣纸题签画窗（支持自动载入实拍图，未放图时呈清雅宋式茶印签，绝无廉价占位感） */
+.tea-frame {
+  position: relative;
+  aspect-ratio: 4 / 3.15;
+  overflow: hidden;
+  border: 1px solid rgba(156, 121, 67, 0.22);
+  background: radial-gradient(circle at 50% 42%, #faf6ed 0%, #ede4d4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tone-dark .tea-frame {
+  border-color: rgba(217, 185, 126, 0.26);
+  background: radial-gradient(circle at 50% 42%, #2f2821 0%, #1d1814 100%);
+}
+.tea-frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 2;
+}
+.artifact-card:hover .tea-frame img { transform: scale(1.04); }
+.tea-emblem {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px; text-align: center; z-index: 1;
+}
+.tea-seal-ring {
+  width: 68px; height: 68px; border-radius: 50%;
+  border: 1px solid rgba(156, 121, 67, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.tea-seal-ring::before {
+  content: ""; position: absolute; inset: 4px; border-radius: 50%;
+  border: 1px dashed rgba(156, 121, 67, 0.32);
+}
+.tea-cat-char {
+  font-family: var(--font-shoujin);
+  font-size: 24px;
+  color: var(--bronze);
+  letter-spacing: 0.04em;
+}
+.tone-dark .tea-cat-char { color: var(--dark-gold); }
+.tea-origin-mini {
+  font-size: 11.5px; letter-spacing: 0.14em; color: var(--muted);
+}
+.tone-dark .tea-origin-mini { color: rgba(242, 236, 226, 0.56); }
+
+.placard { padding-top: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.placard-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.placard h3 { font-family: var(--font-shoujin); font-size: 18px; font-weight: 400; color: var(--ink); letter-spacing: 0.05em; line-height: 1.35; }
+.tone-dark .placard h3 { color: #f6efe4; }
+.placard-price { font-family: var(--font-display); font-size: 18.5px; font-weight: 500; color: var(--bronze); letter-spacing: 0.04em; flex-shrink: 0; }
+.tone-dark .placard-price { color: var(--dark-gold); }
+.craft-poetic { font-size: 12.5px; color: var(--muted); letter-spacing: 0.06em; line-height: 1.65; }
+.tone-dark .craft-poetic { color: rgba(242, 236, 226, 0.68); }
+
+.placard-actions { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-height: 30px; }
+.who-mini { font-size: 11px; color: var(--bronze); letter-spacing: 0.08em; }
+.tone-dark .who-mini { color: rgba(217, 185, 126, 0.78); }
+.tablet-detail-link { border: 1px solid var(--line-strong); color: var(--ink-soft); background: transparent; font-family: var(--font-serif); font-size: 11px; text-decoration: none; padding: 4px 7px; white-space: nowrap; }
+.tablet-detail-link:hover { border-color: var(--bronze); color: var(--bronze); }
+.tablet-detail-link.disabled { opacity: .56; cursor: not-allowed; }
+.tone-dark .tablet-detail-link { border-color: rgba(217, 185, 126, .36); color: rgba(242, 236, 226, .75); }
+.tone-dark .tablet-detail-link:hover { color: var(--dark-gold); }
+
+.variant-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.v-pill {
+  appearance: none; display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--muted);
+  font-family: var(--font-serif); font-size: 11px; padding: 2px 8px; cursor: pointer; transition: all 0.2s;
+}
+.v-pill:hover { border-color: var(--bronze); color: var(--ink); }
+.v-pill.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.tone-dark .v-pill { border-color: rgba(217, 185, 126, 0.28); color: rgba(242, 236, 226, 0.72); }
+.tone-dark .v-pill.active { background: var(--dark-gold); color: #1b1713; border-color: var(--dark-gold); }
+.v-dot { width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); }
+
+.pick-pill {
+  appearance: none; border: none; background: transparent; color: var(--muted);
+  font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.1em;
+  cursor: pointer; padding: 2px 4px; margin-left: auto; transition: color 0.2s;
+}
+.pick-pill:hover { color: var(--ink); }
+.pick-pill.picked { color: var(--verm); font-weight: 500; }
+.tone-dark .pick-pill { color: rgba(242, 236, 226, 0.6); }
+.tone-dark .pick-pill:hover { color: var(--dark-gold); }
+.tone-dark .pick-pill.picked { color: #e87a68; }
+
+.curator-colophon {
+  margin: 54px auto 0; max-width: 680px; text-align: center;
+  font-size: 13px; line-height: 2.05; color: var(--ink-soft); opacity: 0.84; letter-spacing: 0.06em;
+  position: relative; padding-top: 22px;
+}
+.curator-colophon::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 36px; height: 1px; background: var(--bronze-dim);
+}
+.colophon-art-ref { margin-top: 8px; font-size: 11px; letter-spacing: 0.18em; color: var(--bronze); }
+.tone-dark .curator-colophon { color: rgba(242, 236, 226, 0.66); opacity: 1; }
+.tone-dark .curator-colophon::before { background: rgba(217, 185, 126, 0.38); }
+.tone-dark .colophon-art-ref { color: rgba(217, 185, 126, 0.72); }
+
+footer.dark-footer {
+  background: var(--dark-bg);
+  color: rgba(242, 236, 226, 0.54);
+  border-top: 1px solid rgba(217, 185, 126, 0.18);
+  position: relative; z-index: 1;
+}
+.footer-inner {
+  max-width: 1300px; margin: 0 auto; padding: 36px 48px 88px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  font-size: 12px; letter-spacing: 0.08em;
+}
+
+/* =====================================================
+   4. 统一居中「宋式博物馆赏析展签弹窗」（支持茶礼五经草木动效 & 雅匣 2×微距鉴赏）
+   ===================================================== */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(18, 15, 12, 0.68); backdrop-filter: blur(8px);
+  z-index: 45; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.museum-modal {
+  width: min(1050px, 100%); height: min(91vh, calc(100vh - 48px)); max-height: 91vh; background: var(--surface);
+  border: 1px solid rgba(156, 121, 67, 0.38); box-shadow: 0 38px 96px -20px rgba(10, 8, 6, 0.54);
+  display: grid; grid-template-columns: 49% 51%; grid-template-rows: minmax(0, 1fr); overflow: hidden;
+  transform: translateY(18px) scale(0.985); transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+}
+.modal-backdrop.open .museum-modal { transform: none; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px; width: 34px; height: 34px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font-size: 18px; cursor: pointer; z-index: 10; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
+.modal-close:hover { background: var(--ink); color: #fff; }
+
+.modal-stage {
+  background: radial-gradient(ellipse 75% 65% at 50% 22%, #faf7f0 0%, #e7dfd1 78%, #dad0bf 100%);
+  border-right: 1px solid var(--line); padding: 22px 26px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  min-height: 0; overflow-y: auto; transition: background 0.45s ease;
+}
+.modal-stage.warm-tea-light { background: radial-gradient(ellipse 75% 65% at 50% 22%, #f4e1bc 0%, #c7ad84 68%, #967c57 100%); }
+.modal-stage.warm-tea-light img { filter: sepia(0.14) saturate(1.06) brightness(0.97); }
+.modal-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.light-toggle-bar { display: inline-flex; background: rgba(251, 248, 241, 0.88); border: 1px solid rgba(156, 121, 67, 0.34); padding: 2px; }
+.lt-btn { border: none; background: transparent; color: var(--ink-soft); font-family: var(--font-serif); font-size: 11.5px; letter-spacing: 0.08em; padding: 4px 11px; cursor: pointer; transition: all 0.2s; }
+.lt-btn.active { background: var(--ink); color: #fff; }
+.inspect-tools { display: flex; gap: 6px; }
+.ins-btn { border: 1px solid rgba(156, 121, 67, 0.38); background: rgba(251, 248, 241, 0.88); color: var(--ink-soft); font-family: var(--font-serif); font-size: 11.5px; padding: 4px 10px; cursor: pointer; transition: all 0.2s; }
+.ins-btn:hover, .ins-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.modal-visual { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 0; position: relative; overflow-y: auto; }
+@keyframes scrollUnfurl {
+  0%   { clip-path: inset(0 0 0 100%); transform: scale(1.06); filter: blur(3px) saturate(0.88); opacity: 0.4; }
+  45%  { opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); transform: scale(1); filter: blur(0) saturate(1); opacity: 1; }
+}
+@keyframes silkBreath {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.028); }
+}
+.scroll-art-img.unfurling {
+  animation: scrollUnfurl 1.25s cubic-bezier(0.22, 0.86, 0.28, 1) forwards, silkBreath 16s ease-in-out 1.3s infinite;
+}
+.gold-dust-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4;
+}
+.tea-scroll-seal {
+  position: absolute; left: 14px; top: 14px; z-index: 5;
+  writing-mode: vertical-rl; font-family: var(--font-shoujin); font-size: 12px; letter-spacing: 0.28em;
+  color: var(--verm); border: 1px solid rgba(154, 46, 31, 0.52);
+  background: rgba(251, 248, 241, 0.84); padding: 6px 4px 4px; line-height: 1.1; pointer-events: none;
+}
+.replay-btn {
+  position: absolute; right: 12px; bottom: 12px; z-index: 5;
+  border: 1px solid rgba(156, 121, 67, 0.45); background: rgba(251, 248, 241, 0.88);
+  color: var(--ink); font-family: var(--font-serif); font-size: 11.5px; padding: 4px 11px; cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.replay-btn:hover { background: var(--ink); color: #fff; }
+
+.modal-photo-frame {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 390px;
+  background: var(--surface); padding: 8px; border: 1px solid rgba(156, 121, 67, 0.34);
+  box-shadow: 10px 18px 34px -14px rgba(32, 24, 14, 0.24); overflow: hidden; cursor: zoom-in;
+}
+.modal-photo-frame.loupe-on { cursor: crosshair; }
+.modal-photo-inner { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.modal-photo-inner img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.loupe-lens {
+  position: absolute; width: 148px; height: 148px; border-radius: 50%;
+  border: 2px solid rgba(217, 185, 126, 0.92);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  pointer-events: none; display: none; background-repeat: no-repeat; z-index: 6;
+}
+.modal-variants { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.modal-stage-foot { border-top: 1px solid rgba(30, 27, 23, 0.12); padding-top: 10px; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-soft); letter-spacing: 0.08em; }
+
+.modal-info { min-height: 0; padding: 30px 34px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.mi-kicker { font-size: 12px; color: var(--bronze); letter-spacing: 0.16em; padding-right: 36px; }
+.mi-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mi-title { font-family: var(--font-shoujin); font-size: 26px; font-weight: 400; color: var(--ink); letter-spacing: 0.06em; }
+.mi-price { font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--bronze); flex-shrink: 0; }
+.mi-highlight { font-size: 13px; letter-spacing: 0.12em; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.mi-quote { font-size: 14.5px; line-height: 1.95; color: var(--ink-soft); font-weight: 400; }
+
+.host-note-box {
+  background: var(--wall); border-left: 2px solid var(--verm); padding: 12px 15px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hn-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--verm); letter-spacing: 0.1em; }
+.copy-pitch-btn { border: 1px solid rgba(154, 46, 31, 0.35); background: var(--surface); color: var(--verm); font-size: 11.5px; padding: 2px 9px; cursor: pointer; font-family: var(--font-serif); }
+.copy-pitch-btn:hover { background: var(--verm); color: #fff; }
+.hn-body { font-size: 13.5px; line-height: 1.85; color: var(--ink); }
+
+.brew-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+  background: var(--wall); padding: 12px 14px; border: 1px solid var(--line);
+}
+.bg-item { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+.bg-item strong { color: var(--bronze); font-weight: 500; margin-right: 6px; }
+
+.ratio-card { background: var(--wall); border: 1px solid rgba(156, 121, 67, 0.28); padding: 14px 16px; }
+.rc-title { font-size: 12px; letter-spacing: 0.12em; color: var(--bronze); margin-bottom: 8px; }
+.ratio-card select { width: 100%; padding: 8px 10px; border: 1px solid var(--line-strong); background: var(--surface); font-family: var(--font-serif); font-size: 13.5px; color: var(--ink); margin-bottom: 12px; }
+.rc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; padding: 10px; background: var(--surface); border: 1px solid var(--line); }
+.rc-lbl { font-size: 11px; color: var(--muted); }
+.rc-val { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.rc-val.accent { color: var(--verm); }
+.rc-verdict { margin-top: 10px; font-size: 13px; line-height: 1.75; color: var(--ink-soft); }
+
+.mi-kv { display: grid; grid-template-columns: 82px 1fr; gap: 8px 14px; font-size: 13.5px; line-height: 1.75; padding-top: 10px; border-top: 1px solid var(--line); }
+.mi-kv dt { color: var(--muted); }
+.mi-kv dd { color: var(--ink); }
+.mi-btn { width: 100%; border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 11px 16px; font-family: var(--font-serif); font-size: 14px; letter-spacing: 0.16em; cursor: pointer; transition: all 0.22s; margin-top: 4px; }
+.mi-btn:hover { background: var(--bronze); border-color: var(--bronze); }
+.mi-btn.picked { background: var(--verm); border-color: var(--verm); }
+
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(12, 10, 8, 0.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img { max-width: 92vw; max-height: 82vh; object-fit: contain; border: 1px solid rgba(217, 185, 126, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+.lb-cap { margin-top: 16px; font-size: 13px; letter-spacing: 0.16em; color: rgba(242, 236, 226, 0.82); }
+.lb-close { position: absolute; top: 22px; right: 26px; border: 1px solid rgba(242, 236, 226, 0.32); background: transparent; color: #f2ece2; font-size: 13px; letter-spacing: 0.12em; padding: 6px 14px; cursor: pointer; }
+.lb-close:hover { background: #f2ece2; color: #161310; }
+
+.tray-dock {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%); z-index: 30;
+  width: min(860px, 94vw); background: #231f1b; color: #f3efe7; padding: 12px 22px;
+  border: 1px solid rgba(217, 185, 126, 0.3); display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px 18px; box-shadow: 0 22px 48px rgba(14, 10, 8, 0.42);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tray-dock.show { transform: translate(-50%, 0); }
+.tray-left { display: flex; align-items: center; gap: 12px; font-size: 13.5px; }
+.tray-badge { background: var(--verm); color: #fff; font-size: 11.5px; padding: 2px 9px; }
+.tray-names { color: rgba(243, 239, 231, 0.78); max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; }
+.tray-btns { display: flex; gap: 8px; }
+.tray-order { border: 1px solid #e3c485; background: #e3c485; color: #231f1b; font-family: var(--font-serif); font-size: 12.5px; padding: 6px 14px; cursor: pointer; }
+.tray-order:hover { background: #f0d9a5; }
+.tray-copy { border: 1px solid #f3efe7; background: #f3efe7; color: #231f1b; font-family: var(--font-serif); font-size: 12.5px; padding: 6px 14px; cursor: pointer; }
+.tray-clear { border: 1px solid rgba(243, 239, 231, 0.35); background: transparent; color: rgba(243, 239, 231, 0.8); font-size: 12px; padding: 5px 10px; cursor: pointer; }
+.checkout-backdrop { position: fixed; inset: 0; z-index: 55; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(18, 15, 12, .72); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.checkout-backdrop.open { opacity: 1; pointer-events: auto; }
+.checkout-modal { position: relative; width: min(520px, 100%); max-height: 92vh; overflow: auto; padding: 28px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 0 28px 70px rgba(10, 8, 6, .38); color: var(--ink); }
+.checkout-close { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font-size: 21px; cursor: pointer; }
+.checkout-kicker { color: var(--bronze); font-size: 11px; }
+.checkout-modal h2 { margin: 5px 0 14px; font: 400 24px var(--font-shoujin); }
+.checkout-lines { display: grid; gap: 7px; max-height: 220px; overflow: auto; border-block: 1px solid var(--line); padding: 10px 0; }
+.checkout-line { display: grid; grid-template-columns: minmax(0, 1fr) 76px 94px; gap: 8px; align-items: center; font-size: 12px; }
+.checkout-line-name { min-width: 0; line-height: 1.45; }
+.checkout-line-qty { width: 76px; height: 32px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); text-align: center; font: inherit; }
+.checkout-line-price { text-align: right; white-space: nowrap; color: var(--bronze); }
+.checkout-total { display: flex; justify-content: space-between; align-items: baseline; margin: 11px 0 15px; font-size: 13px; }
+.checkout-total strong { color: var(--verm); font: 500 22px var(--font-display); }
+.checkout-field { display: grid; gap: 5px; margin-top: 10px; color: var(--ink-soft); font-size: 12px; }
+.checkout-field input, .checkout-field textarea { width: 100%; min-width: 0; border: 1px solid var(--line-strong); padding: 9px 10px; color: var(--ink); background: #fff; font: 14px var(--font-serif); }
+.checkout-field textarea { resize: vertical; }
+.checkout-note { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.checkout-status { min-height: 18px; margin-top: 8px; color: var(--verm); font-size: 12px; line-height: 1.5; }
+.checkout-status.success { color: #32724c; }
+.checkout-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.checkout-actions button { min-height: 38px; padding: 7px 14px; cursor: pointer; font: 12px var(--font-serif); }
+.checkout-cancel { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); }
+.checkout-submit { border: 1px solid var(--ink); background: var(--ink); color: #fff; }
+.checkout-submit:disabled { opacity: .55; cursor: wait; }
+
+@media (max-width: 700px) {
+  .tray-dock { bottom: max(8px, env(safe-area-inset-bottom)); padding: 10px 12px; }
+  .tray-left { flex-wrap: wrap; gap: 6px 9px; font-size: 12px; }
+  .tray-names { max-width: 42vw; }
+  .tray-btns { width: 100%; justify-content: flex-end; }
+  .tray-order, .tray-copy { min-height: 44px; padding: 8px 12px; }
+  .checkout-modal { padding: 24px 18px 18px; }
+  .checkout-line { grid-template-columns: minmax(0, 1fr) 68px 78px; }
+  .checkout-line-qty { width: 68px; }
+  .guide-fab { top: max(10px, env(safe-area-inset-top)); right: 14px; min-height: 44px; padding: 8px 12px; font-size: 12px; }
+  .volume-bar { justify-content: flex-start; padding-top: 14px; }
+  .vol-btn { min-height: 44px; font-size: 13px; padding: 7px 10px; }
+  .j-btn { min-height: 44px; }
+  .f-btn { min-height: 42px; padding: 8px 12px; }
+  .pick-pill, .tablet-detail-link { min-height: 40px; }
+  .pick-pill { padding: 7px 8px; }
+  .tablet-detail-link { display: inline-flex; align-items: center; padding: 5px 9px; }
+  .v-pill { min-height: 38px; padding: 6px 9px; }
+  header.museum-hero { grid-template-columns: 1fr; padding: 36px 0 46px; gap: 26px; }
+  .hero-title { font-size: 40px; }
+  .stele-row { grid-template-columns: 98px minmax(0, 1fr) 74px; gap: 8px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-grid.single-center > .artifact-card { grid-column: auto; }
+  .museum-modal { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; max-height: 92vh; overflow-y: auto; }
+  .modal-stage { border-right: none; border-bottom: 1px solid var(--line); min-height: auto; overflow-y: visible; }
+  .modal-visual { min-height: 320px; overflow-y: visible; }
+  .modal-info { min-height: auto; padding: 24px 20px; overflow-y: visible; }
+}
+@media (max-width: 1080px) and (min-width: 701px) {
+  .wrap, .hall-inner, .footer-inner { padding-left: 24px; padding-right: 24px; }
+  header.museum-hero { grid-template-columns: 1fr; gap: 32px; padding: 42px 0 56px; }
+  .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; }
+  .artifact-card { padding: 14px 12px 14px; }
+  .placard h3 { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  .wrap, .hall-inner, .footer-inner { padding-left: 16px; padding-right: 16px; }
+  .guide-fab { top: 14px; right: 14px; padding: 7px 12px; font-size: 12px; }
+  .volume-bar { justify-content: flex-start; padding-top: 14px; }
+  .vol-btn { font-size: 13px; padding: 7px 14px; }
+  header.museum-hero { grid-template-columns: 1fr; padding: 36px 0 46px; gap: 26px; }
+  .hero-title { font-size: 40px; }
+  .stele-row { grid-template-columns: 98px minmax(0, 1fr) 74px; gap: 8px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-grid.single-center > .artifact-card { grid-column: auto; }
+  .museum-modal { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; max-height: 92vh; overflow-y: auto; }
+  .modal-stage { border-right: none; border-bottom: 1px solid var(--line); min-height: auto; overflow-y: visible; }
+  .modal-visual { min-height: 320px; overflow-y: visible; }
+  .modal-info { min-height: auto; padding: 24px 20px; overflow-y: visible; }
+}
+
+/* 详情弹窗左侧双画窗（标注1：产地名家画作 + 标注2：产品实拍图位） */
+.tea-dual-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.master-art-card {
+  background: var(--surface);
+  border: 1px solid rgba(156, 121, 67, 0.34);
+  padding: 10px 10px 11px;
+  box-shadow: 0 12px 28px -16px rgba(32, 24, 14, 0.24);
+}
+.mac-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--bronze);
+  margin-bottom: 8px;
+}
+.mac-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10.2;
+  overflow: hidden;
+  border: 1px solid rgba(156, 121, 67, 0.22);
+  background: #f3ece0;
+  cursor: zoom-in;
+}
+.mac-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.mac-img-wrap:hover img { transform: scale(1.03); }
+.mac-caption {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mac-title {
+  font-family: var(--font-shoujin);
+  font-size: 14.5px;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+.mac-origin-tag {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.tea-prod-slot {
+  background: rgba(251, 248, 241, 0.94);
+  border: 1px dashed rgba(156, 121, 67, 0.5);
+  padding: 10px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+.tps-thumb {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10.2;
+  border: 1px solid rgba(156, 121, 67, 0.28);
+  background: radial-gradient(circle at 50% 45%, #faf6ed 0%, #ebe2d2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+.tps-thumb .tps-blur {
+  position: absolute;
+  inset: -30px;
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  object-fit: cover;
+  filter: blur(26px) saturate(1.02) brightness(0.92);
+  transform: scale(1.12);
+  opacity: 0.9;
+  z-index: 1;
+  pointer-events: none;
+}
+.tps-thumb .tps-product-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+}
+.tps-badge {
+  font-family: var(--font-shoujin);
+  font-size: 22px;
+  color: var(--bronze);
+}
+.tps-sub {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+.tps-meta { display: flex; flex-direction: column; gap: 4px; }
+.tps-kicker { font-size: 11px; letter-spacing: 0.14em; color: var(--bronze); }
+.tps-name { font-family: var(--font-shoujin); font-size: 16.5px; color: var(--ink); }
+.tps-tip { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+
+/* Public display package: local-only actions are hidden; image and product copy remain intact. */
+body.public-h5 #trayOrder, body.public-h5 .tablet-detail-link { display: none !important; }
+</style>
+</head>
+<body class="public-h5">
+
+<button type="button" class="guide-fab" id="guideFab" aria-label="打开展厅导览与筛选">
+  <span class="fab-dot"></span>
+  <span>☰ 导览与筛选</span>
+</button>
+
+<div class="guide-backdrop" id="guideBackdrop"></div>
+<aside class="guide-drawer" id="guideDrawer" aria-label="展厅导览与筛选面板">
+  <div class="gd-head">
+    <div class="gd-title" id="gdTitle">礼茶导览</div>
+    <button type="button" class="gd-close" id="guideClose">收起 ✕</button>
+  </div>
+  <!-- 茶礼卷筛选 -->
+  <div id="teaDrawerFilters">
+    <div class="gd-block">
+      <div class="gd-label">五厅导览 · 竹、兰、梅、菊、松</div>
+      <div class="gd-halls">
+        <button type="button" class="j-btn" data-jump="tea-sec-1"><span>壹 · 轻礼雅伴（竹）</span><span class="j-range">¥88–398</span></button>
+        <button type="button" class="j-btn" data-jump="tea-sec-2"><span>贰 · 访友问候（兰）</span><span class="j-range">¥600–990</span></button>
+        <button type="button" class="j-btn" data-jump="tea-sec-3"><span>叁 · 郑重致意（梅）</span><span class="j-range">¥1,070–2,700</span></button>
+        <button type="button" class="j-btn" data-jump="tea-sec-4"><span>肆 · 陈香毫韵（秋菊）</span><span class="j-range">¥3,600–6,500</span></button>
+        <button type="button" class="j-btn" data-jump="tea-sec-5"><span>伍 · 岁寒藏茶（松）</span><span class="j-range">¥12,000</span></button>
+      </div>
+    </div>
+    <div class="gd-block">
+      <div class="gd-label">按茶类筛选</div>
+      <div class="gd-pills" id="teaCatFilters">
+        <button type="button" class="f-btn active" data-cat="all">全部茶类</button>
+        <button type="button" class="f-btn" data-cat="岩">岩茶</button>
+        <button type="button" class="f-btn" data-cat="乌">乌龙/单丛</button>
+        <button type="button" class="f-btn" data-cat="红">红茶</button>
+        <button type="button" class="f-btn" data-cat="白">白茶</button>
+        <button type="button" class="f-btn" data-cat="生普">生普</button>
+        <button type="button" class="f-btn" data-cat="熟普">熟普</button>
+        <button type="button" class="f-btn" data-cat="黑">黑茶</button>
+      </div>
+    </div>
+    <div class="gd-block">
+      <div class="gd-label">按赠礼对象筛选</div>
+      <div class="gd-pills" id="teaWhoFilters">
+        <button type="button" class="f-btn active" data-who="all">全部对象</button>
+        <button type="button" class="f-btn" data-who="同事">同事朋友</button>
+        <button type="button" class="f-btn" data-who="长辈">长辈亲友</button>
+        <button type="button" class="f-btn" data-who="客户">商务客户</button>
+        <button type="button" class="f-btn" data-who="行家">资深茶客</button>
+        <button type="button" class="f-btn" data-who="重要">郑重致意</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 雅匣卷筛选 -->
+  <div id="boxDrawerFilters" class="hidden">
+    <div class="gd-block">
+      <div class="gd-label">四厅导览</div>
+      <div class="gd-halls">
+        <button type="button" class="j-btn" data-jump="box-sec-1"><span>壹厅 · 玄素铁韵</span><span class="j-range">¥18 – 26</span></button>
+        <button type="button" class="j-btn" data-jump="box-sec-2"><span>贰厅 · 竹木清供</span><span class="j-range">¥28 – 36</span></button>
+        <button type="button" class="j-btn" data-jump="box-sec-3"><span>叁厅 · 山林画境</span><span class="j-range">¥38 – 45</span></button>
+        <button type="button" class="j-btn" data-jump="box-sec-4"><span>肆厅 · 锦画华章</span><span class="j-range">¥46 – 56</span></button>
+      </div>
+    </div>
+    <div class="gd-block">
+      <div class="gd-label">按展厅筛选</div>
+      <div class="gd-pills" id="boxMatFilters">
+        <button type="button" class="f-btn active" data-mat="all">全部雅匣</button>
+        <button type="button" class="f-btn" data-mat="玄素铁韵">玄素铁韵</button>
+        <button type="button" class="f-btn" data-mat="竹木清供">竹木清供</button>
+        <button type="button" class="f-btn" data-mat="山林画境">山林画境</button>
+        <button type="button" class="f-btn" data-mat="锦画华章">锦画华章</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gd-foot">
+    <span id="dockSummary">共展陈 28 款岁末礼茶</span>
+    <button type="button" class="reset-btn" id="resetBtn">重置全部</button>
+  </div>
+</aside>
+
+<!-- 序厅：双卷统一宋式美学主墙 -->
+<div class="hero-scroll-stage">
+  <div class="hero-scroll-bg tea-mural" id="heroMural" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="volume-bar">
+      <div class="volume-switch" role="tablist" aria-label="切换茶礼单与礼盒单">
+        <button type="button" class="vol-btn active" id="tabTeaBtn" role="tab" aria-selected="true" aria-controls="museumApp">岁末礼茶<span class="v-sub">28品</span></button>
+        <button type="button" class="vol-btn" id="tabBoxBtn" role="tab" aria-selected="false" aria-controls="museumApp">十二雅匣<span class="v-sub">12匣</span></button>
+      </div>
+    </div>
+
+    <header class="museum-hero">
+      <div class="hero-left">
+        <div class="hero-seal-col" aria-hidden="true">
+          <div class="song-seal" id="heroSeal">岁末茶礼</div>
+          <div class="seal-line"></div>
+        </div>
+        <div class="hero-copy">
+          <div class="hero-kicker" id="heroKicker">MING TAI WU · YEAR-END TEA SELECTION</div>
+          <h1 class="hero-title"><span class="shoujin" id="heroTitle">岁末礼茶</span></h1>
+          <div class="hero-poetic-line" id="heroPoetic">松下点茶处 · 岁寒寄清芬</div>
+          <p class="hero-sub" id="heroSub">
+            以竹、兰、梅、菊、松为题，陈列二十八款岁末礼茶。<strong>各款附选茶小记与冲泡参考。</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-index-stele" id="heroStele" aria-label="展厅导览目录"></div>
+    </header>
+  </div>
+</div>
+
+<div class="wrap" id="filterBarWrap" style="display:none;padding-top:22px;">
+  <div class="active-filter-bar" id="activeFilterBar">
+    <span id="activeFilterText">当前筛选结果</span>
+    <button type="button" class="reset-btn" id="inlineResetBtn">清除筛选 · 浏览全馆</button>
+  </div>
+</div>
+
+<!-- 主展馆容器（茶礼卷 / 雅匣卷无缝切换） -->
+<main id="museumApp"></main>
+
+<footer class="dark-footer">
+  <div class="footer-inner">
+    <div>茗苔坞 · 银川市兴庆区西桥南巷 118 号 · 158 0957 2213</div>
+    <div>大宋风雅 · 岁末礼茶与十二雅匣</div>
+  </div>
+</footer>
+
+<!-- 底部悬浮统一预算茶单栏（同时汇总所选礼茶 + 拟配雅匣！） -->
+<div class="tray-dock" id="trayDock" role="region" aria-label="礼茶与雅匣备选清单">
+  <div class="tray-left">
+    <span class="tray-badge" id="trayBadge">已选 0 件</span>
+    <span class="tray-names" id="trayNames">备选清单</span>
+    <span>合计 <strong id="traySum" style="font-family:var(--font-display);font-size:18px;color:#e3c485;">¥0</strong></span>
+  </div>
+  <div class="tray-btns">
+    <button type="button" class="tray-order" id="trayOrder">直接下单</button>
+    <button type="button" class="tray-copy" id="trayCopy">复制备选礼单</button>
+    <button type="button" class="tray-clear" id="trayClear">清空</button>
+  </div>
+</div>
+
+<div class="checkout-backdrop" id="checkoutBackdrop" aria-hidden="true">
+  <form class="checkout-modal" id="giftOrderForm">
+    <button type="button" class="checkout-close" id="checkoutClose" aria-label="关闭订单表单">×</button>
+    <div class="checkout-kicker">茗苔坞 · 礼茶与雅匣</div>
+    <h2>确认订单</h2>
+    <div class="checkout-lines" id="checkoutLines"></div>
+    <div class="checkout-total">预估合计 <strong id="checkoutTotal">¥0</strong></div>
+    <label class="checkout-field">称呼<input name="customer_name" maxlength="60" required autocomplete="name" placeholder="怎么称呼您"></label>
+    <label class="checkout-field">联系电话<input name="phone" type="tel" maxlength="24" required autocomplete="tel" placeholder="便于店员联系您"></label>
+    <label class="checkout-field">订单备注<textarea name="note" maxlength="300" rows="2" placeholder="礼匣款式、取货时间或其他说明"></textarea></label>
+    <div class="checkout-note">礼茶按点单端现售价核价；雅匣及暂未上架的礼茶需店员核实库存后确认。提交后不会自动扣库存或收款。</div>
+    <div class="checkout-status" id="checkoutStatus" role="status" aria-live="polite"></div>
+    <div class="checkout-actions"><button type="button" class="checkout-cancel" id="checkoutCancel">返回清单</button><button type="submit" class="checkout-submit" id="checkoutSubmit">提交订单</button></div>
+  </form>
+</div>
+
+<!-- 统一居中「宋式博物馆 · 展签弹窗」（茶礼五经草木动效 & 雅匣 2× 微距鉴赏） -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <div class="museum-modal" role="dialog" aria-modal="true" aria-labelledby="miTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="关闭展签">×</button>
+    <div class="modal-stage" id="modalStage">
+      <div class="modal-tools">
+        <div class="light-toggle-bar">
+          <button type="button" class="lt-btn active" id="lightDay">素光展厅</button>
+          <button type="button" class="lt-btn" id="lightWarm">烛暖茶室</button>
+        </div>
+        <div class="inspect-tools" id="boxInspectTools">
+          <button type="button" class="ins-btn" id="loupeToggle">微距 2×</button>
+          <button type="button" class="ins-btn" id="fullViewBtn">查看大图</button>
+        </div>
+      </div>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-stage-foot">
+        <span id="msColor">器物雅色</span>
+        <span id="msPath">宋韵特展鉴赏</span>
+      </div>
+    </div>
+    <div class="modal-info">
+      <div class="mi-kicker" id="miKicker">—</div>
+      <div class="mi-head">
+        <h2 class="mi-title" id="miTitle">—</h2>
+        <div class="mi-price" id="miPrice">¥0</div>
+      </div>
+      <div class="mi-highlight" id="miHighlight">—</div>
+      <p class="mi-quote" id="miQuote"></p>
+
+      <!-- 茶礼专属：掌柜附言 + 冲泡指南 -->
+      <div class="host-note-box hidden" id="teaHostBox">
+        <div class="hn-head">
+          <span>掌柜附言</span>
+          <button type="button" class="copy-pitch-btn" id="copyPitchBtn">复制送礼介绍</button>
+        </div>
+        <div class="hn-body" id="teaPitchText"></div>
+      </div>
+      <div class="brew-grid hidden" id="teaBrewGrid"></div>
+
+      <!-- 通用配茶/配匣预算占比试算 -->
+      <div class="ratio-card" id="ratioCard">
+        <div class="rc-title" id="rcTitle">礼盒包装</div>
+        <select class="hidden" id="miPairSelect" aria-label="选择搭配项" aria-describedby="rcVerdict" disabled></select>
+        <div class="rc-stats hidden" id="rcStats">
+          <div><div class="rc-lbl" id="rcLbl1">所配礼茶</div><div class="rc-val" id="rcVal1">¥0</div></div>
+          <div><div class="rc-lbl">茶 + 匣合计</div><div class="rc-val" id="rcTotal">¥0</div></div>
+          <div><div class="rc-lbl">礼匣占比</div><div class="rc-val accent" id="rcPct">0%</div></div>
+        </div>
+        <div class="rc-verdict" id="rcVerdict"></div>
+      </div>
+
+      <dl class="mi-kv" id="miKv"></dl>
+      <button type="button" class="mi-btn" id="miPickBtn">+ 加入备选</button>
+    </div>
+  </div>
+</div>
+
+<!-- 全屏原图鉴赏 Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button type="button" class="lb-close" id="lbClose">关闭 ✕</button>
+  <img id="lbImg" src="" alt="大图预览">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+const TEA_TIERS = [
+  {
+    id: 1, vert: "第一展厅", name: "轻礼雅伴", sub: "风竹映素墙 · 日常小聚与伴手清品",
+    range: "¥88 – ¥398", tone: "tone-ivory", ghost: "ghost-wentong", colorHex: "#5d7a59", wujing: "清风翠竹",
+    artRef: "展厅配图 · 清风翠竹",
+    note: "六款风味各异的茶，适合日常小聚，也可作一份伴手礼。"
+  },
+  {
+    id: 2, vert: "第二展厅", name: "访友问候", sub: "天青映幽兰 · 访友相赠，按风味挑选",
+    range: "¥600 – ¥990", tone: "tone-celadon", ghost: "ghost-orchid", colorHex: "#4d7870", wujing: "空谷幽兰",
+    artRef: "展厅配图 · 空谷幽兰",
+    note: "从白牡丹的清甜到熟普的醇厚，风味各异，访友答谢时可按对方的口味挑选。"
+  },
+  {
+    id: 3, vert: "第三展厅", name: "郑重致意", sub: "白梅映旧宣 · 岩茶、普洱与陈年白茶",
+    range: "¥1,070 – ¥2,700", tone: "tone-xuan", ghost: "ghost-gongbi", ghost2: "ghost-guoxi", colorHex: "#9e4738", wujing: "踏雪寒梅",
+    artRef: "展厅配图 · 梅花与山岚",
+    note: "陈列武夷岩茶、普洱生熟茶与陈年白茶，依茶类、年款与规格挑选。"
+  },
+  {
+    id: 4, vert: "第四展厅", name: "陈香毫韵", sub: "秋菊入席 · 熟普与白毫银针",
+    range: "¥3,600 – ¥6,500", tone: "tone-dark", ghost: "", colorHex: "#c99b49", wujing: "东篱秋菊",
+    artRef: "展厅纹样 · 缠枝莲",
+    note: "熟普见醇厚陈香，银针见清鲜毫香，各有风致。"
+  },
+  {
+    id: 5, vert: "第五展厅", name: "岁寒藏茶", sub: "松影入席，单列一款 2005 年熟普。",
+    range: "¥12,000", tone: "tone-dark", ghost: "", colorHex: "#d9b97e", wujing: "岁寒松影", single: true,
+    artRef: "展厅纹样 · 岁寒松影",
+    note: "第五厅以松为题，单列一款 2005 年熟普。汤色红浓，荷香与木质陈香相伴，余味绵长。"
+  }
+];
+
+const BOX_SECTIONS = [
+  {
+    id: 1, vert: "第一展厅", name: "玄素铁韵",
+    sub: "素墙衬墨色 · 手书朱签与团花纹样",
+    range: "¥18 · ¥24 · ¥26", tone: "tone-ivory", ghost: "ghost-mayuan",
+    artRef: "展厅配图 · 松涛",
+    note: "手书朱签留出空白，团花铁匣以浅金描边。墨色与象牙白各有层次。"
+  },
+  {
+    id: 2, vert: "第二展厅", name: "竹木清供",
+    sub: "天青映竹色 · 圆角画框、绒感匣面与竹编纹理",
+    range: "¥28 · ¥32 · ¥36", tone: "tone-celadon", ghost: "ghost-gongbi",
+    artRef: "展厅配图 · 花枝双禽",
+    note: "圆角竹框收住画心，黛青匣面带绒感，圆竹匣配浅色漩涡纹内托。"
+  },
+  {
+    id: 3, vert: "第三展厅", name: "山林画境",
+    sub: "烟岚映旧宣 · 方竹、山水画心与洒金行书",
+    range: "¥38 · ¥42 · ¥45", tone: "tone-xuan", ghost: "ghost-guoxi",
+    artRef: "展厅配图 · 山岚与松石",
+    note: "方竹匣线条端正，山水画心留有空处；朱红立匣题「偷得浮生半日闲」。"
+  },
+  {
+    id: 4, vert: "第四展厅", name: "锦画华章",
+    sub: "纹样入冬厅 · 孔雀翎纹、素白题字与梅枝双鹊",
+    range: "¥46 · ¥48 · ¥56", tone: "tone-dark", ghost: "",
+    artRef: "展厅纹样 · 缠枝莲",
+    note: "一匣见孔雀翎纹，一匣以素白留空，一匣绘梅枝双鹊。匣留案头，亦可独赏。"
+  }
+];
+
+window.TEA_REAL_PHOTOS = {"t1_1":"./images/eb7928727baa10c4ddab97dabf39deb1a2931a006b9960ed3c52009b2142183d.jpg","t1_2":"./images/1e7192d2afe20d30d66fb2b5598452fd9a13e1193b975f0a5cff859fe06ac99f.jpg","t1_3":"./images/947619b8bcebd7eb1f7e2654d0b0d5f905c57cd43331fef893b1cc0484409f59.jpg","t1_4":"./images/811a230b112f781eab0def74b7ba81f229bcb01748e7808755c2386f159df7f1.jpg","t1_5":"./images/f6e26dc0daf74722c101e48950e116b2841ec1e980bd3edc9c7a9b58dca672b6.jpg","t1_6":"./images/9375eda635ee171fb6ee2c22d744ec205585acec6ce319f9e1ca569bde82a8b8.jpg","t2_1":"./images/883ff328f353fd91e111366f8662b2bfd5f73c654e7430b5f6bdf76ed4500586.jpg","t2_2":"./images/d0bf807bd211379b8b11d6a50dc091986f7efdcda7334317adbf62763cacc7b3.jpg","t2_3":"./images/22aaf6f74b5f3ad5b0f7939a791f33a8e50edd4cd02d6a22a68eea79d3e1a386.jpg","t2_4":"./images/675f806e3b382aaee599cac7183248543e420ee453ef6b2d3afd32a2e6638f67.jpg","t2_5":"./images/67405e773fcb18f58758b4d807cf50810dcf5e0fad93ce083d1753a477af3ff8.jpg","t2_6":"./images/05fbebd2ee6e69d7c943c161b1ad9e2a94211e78ced48fd50fb9224348e53655.jpg","t2_7":"./images/8fe0c72780f444a4fba65196008bb5a87c049e2d55ab2c85b83ad29558cb8eb4.jpg","t2_8":"./images/3e048c8ad88104fbf7cd77cd2f9398b73863dc58bea9c0ea7c44c25e3e1c747c.jpg","t2_9":"./images/2f687939eb1c08a81c8094b2097f2c41d6e6aab130333b9688b646cd360b04e2.jpg","t3_1":"./images/1768e54af31c2bb1e9e7a2b4e69340f5366948b26d454c7c7f81f1b9cfb11af8.jpg","t3_2":"./images/67f9b92c30a20a88283571c5eb37a2c942d8e1e9a87b97aa583a7c48a0fb14bd.jpg","t3_3":"./images/0dde52b3c82b00c09c62a021e9cb673b40c8ee854b7e4c874a6796a9a69f9410.jpg","t3_4":"./images/2a915c89014311a1f7a28176b2cbe6ca062df23db7943026eb321cbf4a6590f6.jpg","t3_5":"./images/cf555e0bad2891ba454a75377cd6b6b05efdde8a9528683eeffe6c0384118510.jpg","t3_6":"./images/35878b0da3728cc1704b251d32debb291e43fd13602268f37c784694cb71199a.jpg","t3_7":"./images/965729e8be21645ae0bc17b0d85e66626baebd61d9fe6bc3097fefe8b287523f.jpg","t3_8":"./images/cdd70434e648fe6d3dcd5b9364dd8f8fcf262f72b5e0322226cb34038fcb10db.jpg","t3_9":"./images/5dafc22e23ac597e4b01353b5b142d31946978b3f6381ef475c4b790916df172.jpg","t4_1":"./images/3482096726d46d917556a5746093d25a030e5b3401f958a307ed926d1fb2c65b.jpg","t4_2":"./images/e4dcc9867eb4baf447465b54a8c7a319ebd1c18ade3f62a80021f6f920cc3abb.jpg","t4_4":"./images/b344547c001b8e73cf1eea2cb1ba455182700e8b314e173db5f6c2bcdadba59b.jpg","t5_1":"./images/295e659b2740b473b945027a072ed5d69767a8a342151cf2178d7804ae34d5ab.jpg"};
+window.GIFTS = [
+  // ==================== 壹 · 500 以下（6 款） ====================
+  {
+    id: "t1_1",
+    name: "虎啸岩 金观音",
+    cat: "乌",
+    price: 260,
+    year: "",
+    spec: "150g/盒",
+    origin: "福建武夷山",
+    brewTag: "",
+    reason: "金观音属福建选育的乌龙茶品种，香气馥郁悠长，滋味醇厚回甘。",
+    whoTags: ["同事", "行家"],
+    pillars: ["虎啸岩金观音", "福建武夷山", "150g/盒"],
+    note: "金观音又称茗科1号，由福建省农业科学院茶叶研究所选育，适制乌龙茶。此款产自福建武夷山，规格150g/盒。",
+    img: "reczz28WkpAqXmPx.jpg",
+    tier: 1
+  },
+  {
+    id: "t1_2",
+    name: "蜜兰香单丛",
+    cat: "乌",
+    price: 350,
+    year: "高山春茶",
+    spec: "250g/礼盒",
+    origin: "广东潮州 · 凤凰山",
+    brewTag: "盖碗快出，也可少量投茶杯泡",
+    reason: "甘薯般的蜜甜与兰花香相伴，茶汤柔顺。",
+    whoTags: ["同事", "客户", "女性"],
+    pillars: ["凤凰山单丛", "甘薯蜜香", "茶汤柔顺"],
+    note: "这款凤凰单丛的香气像烤甘薯，带一缕兰香。盖碗快出，或用杯少量投茶，皆可尝到清甜。",
+    img: "reczz28TYyCMaGsu.jpg",
+    tier: 1
+  },
+  {
+    id: "t1_3",
+    name: "龙天春贡（生肖白茶）",
+    cat: "白",
+    price: 168,
+    year: "年份生肖饼",
+    spec: "小饼礼盒",
+    origin: "福建福鼎",
+    brewTag: "盖碗冲泡 · 清甜花香",
+    reason: "生肖题签寄托新岁祝愿，白茶清甜，带一缕花香。",
+    whoTags: ["同事", "女性"],
+    pillars: ["生肖纪念白茶", "福鼎白茶", "清甜花香"],
+    note: "小饼以生肖为题，饼形周正。茶汤清甜，花香轻扬，适合节日小聚时同饮。",
+    img: "reczz28TaWquHOIF.jpg",
+    tier: 1
+  },
+  {
+    id: "t1_4",
+    name: "2009 喜乐 · 十一年陈普洱熟茶",
+    cat: "普",
+    price: 398,
+    year: "2009",
+    spec: "357g/饼",
+    origin: "云南勐海 · 临沧 · 景谷",
+    brewTag: "",
+    reason: "勐海、临沧与景谷原料拼配，2014年生产。",
+    whoTags: ["同事", "长辈"],
+    pillars: ["2009 年 · 十一年陈", "勐海 · 临沧 · 景谷", "357g/饼"],
+    note: "原料包含勐海、临沧、景谷的高海拔早春乔木茶与古树茶小黄片；2009年10月至2012年10月渥堆发酵，采用适度发酵与轻发酵拼配，传统渥堆发酵、低温缓慢干燥，生产日期为2014年10月29日。",
+    img: "reczz28OOrEPSaYp.jpg",
+    tier: 1
+  },
+  {
+    id: "t1_5",
+    name: "2020 陈皮六堡",
+    cat: "黑",
+    price: 98,
+    year: "2020",
+    spec: "礼盒装",
+    origin: "广西梧州 × 新会陈皮",
+    brewTag: "焖泡或煮饮 · 陈皮清香",
+    reason: "六堡陈香里带有陈皮的清香，适合冬日焖泡或煮饮。",
+    whoTags: ["长辈", "同事"],
+    pillars: ["2020 年六堡", "新会陈皮", "陈香甘润"],
+    note: "广西六堡的陈香与新会陈皮的清香相融。焖泡或慢煮，可细辨陈皮的清香与茶汤的甘润。",
+    img: "reczz28TY63PBxOF.jpg",
+    tier: 1
+  },
+  {
+    id: "t1_6",
+    name: "桂花祁红",
+    cat: "红",
+    price: 88,
+    year: "秋桂窨制",
+    spec: "精装铁罐",
+    origin: "安徽祁门",
+    brewTag: "约 90℃ 冲泡 · 桂香甜润",
+    reason: "祁红的果蜜香与桂香相融，入口甜润柔和。",
+    whoTags: ["女性", "同事"],
+    pillars: ["安徽祁门", "桂花窨制", "甜润柔和"],
+    note: "祁门红茶原有的果蜜香中透出秋桂的甜香。茶汤清甜，桂香在杯中渐渐散开。",
+    img: "reczz28OPmGY5PGw.jpg",
+    tier: 1
+  },
+
+  // ==================== 贰 · 500–1000（9 款） ====================
+  {
+    id: "t2_1",
+    name: "陈府鼠年生肖饼",
+    cat: "白",
+    price: 990,
+    year: "2019",
+    spec: "300g/饼",
+    origin: "福建福鼎",
+    brewTag: "可泡可煮 · 清甜回甘",
+    reason: "以生肖为题，汤色杏黄透亮，入口清甜，回甘徐徐。",
+    whoTags: ["客户", "长辈", "女性"],
+    pillars: ["鼠年生肖饼", "陈府白茶", "杏黄透亮"],
+    note: "陈府生肖白茶压制成饼。茶汤杏黄明亮，入口清甜，稍后可尝到细细的回甘。",
+    img: "reczz28TaWquHud0.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_2",
+    name: "2008 博友 F6 熟普",
+    cat: "普",
+    price: 980,
+    year: "2008年渥堆熟成 / 2011年压制",
+    spec: "357g/饼",
+    origin: "云南勐海",
+    brewTag: "盖碗或紫砂壶冲泡 · 糯滑醇厚",
+    reason: "汤色红浓明亮，入口糯滑醇厚。",
+    whoTags: ["长辈", "客户"],
+    pillars: ["2008 年渥堆熟成", "2011 年压制", "红浓糯滑"],
+    note: "这款博友 F6 于 2008 年渥堆熟成，2011 年压制。茶汤红浓透亮，入口糯滑，滋味醇厚。",
+    img: "reczz28ORwk0svoX.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_3",
+    name: "凹富后单丛",
+    cat: "乌",
+    price: 900,
+    year: "核心老丛",
+    spec: "250g/盒",
+    origin: "广东潮州 · 凤凰山",
+    brewTag: "盖碗快出 · 黄栀花香",
+    reason: "黄栀花香在杯中舒展，茶汤醇和，回甘绵长。",
+    whoTags: ["行家", "客户"],
+    pillars: ["凤凰山凹富后", "黄栀花香", "回甘绵长"],
+    note: "干茶条索紧结，冲泡后可辨黄栀花香。香气入汤，饮后唇齿留香。",
+    img: "reczz28TYyCMaFHl.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_4",
+    name: "2014 清明正日野生白牡丹",
+    cat: "白",
+    price: 900,
+    year: "2014",
+    spec: "315g/饼",
+    origin: "福建高山荒野",
+    brewTag: "盖碗冲泡 · 毫香与陈香",
+    reason: "毫香里带一缕陈香，茶汤醇和，余味悠长。",
+    whoTags: ["行家", "女性", "客户"],
+    pillars: ["2014 年白牡丹", "毫香清细", "汤感醇和"],
+    note: "白牡丹的毫香仍可辨，陈香徐徐浮现。茶汤滋味醇和，余味悠长。",
+    img: "reczz28TaWquGPar.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_5",
+    name: "2020 陈府一级白牡丹",
+    cat: "白",
+    price: 870,
+    year: "2020",
+    spec: "礼盒装",
+    origin: "福建福鼎",
+    brewTag: "盖碗冲泡 · 清甜毫香",
+    reason: "毫香清细，茶汤清甜，尾韵柔润。",
+    whoTags: ["女性", "长辈", "客户"],
+    pillars: ["2020 年白牡丹", "毫香清细", "尾韵柔润"],
+    note: "白牡丹的毫香与清甜融在茶汤里。入口柔润，饮毕仍有淡淡回甘。",
+    img: "reczz28TaWquIVba.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_6",
+    name: "高马二溪 2018 千两",
+    cat: "黑",
+    price: 860,
+    year: "2018",
+    spec: "千两茶饼/段礼盒",
+    origin: "湖南安化 · 高马二溪",
+    brewTag: "焖泡或慢煮 · 松烟甘韵",
+    reason: "茶汤甘润，带有松烟香，适合慢慢煮饮。",
+    whoTags: ["长辈", "客户", "行家"],
+    pillars: ["2018 年千两茶", "安化高马二溪", "松烟香与甘润汤感"],
+    note: "这款安化千两茶带松烟香。焖泡或入壶慢煮，茶汤厚实，甘味徐徐泛起。",
+    img: "reczz28WkuPQEPLK.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_7",
+    name: "2017 新飞黄（普洱生茶）",
+    cat: "生普",
+    price: 900,
+    year: "2017",
+    spec: "400g/饼",
+    origin: "云南",
+    brewTag: "",
+    reason: "古树黄片拼入古树茶，茶汤杏黄明亮，滋味醇柔甘爽。",
+    whoTags: ["客户", "长辈"],
+    pillars: ["2017 新飞黄", "普洱生茶", "400g/饼"],
+    note: "以古树黄片为基础，拼入部分古树茶。干茶褐绿、条索壮实；茶汤杏黄明亮，杏香悠远，入口顺滑滋润。",
+    img: "reczz28WlYrhEZDl.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_8",
+    name: "乌岽水仙",
+    cat: "岩",
+    price: 750,
+    year: "高山老丛",
+    spec: "250g/礼盒",
+    origin: "广东潮州 · 乌岽山",
+    brewTag: "盖碗快出 · 兰香入汤",
+    reason: "兰香入汤，入口绵润。",
+    whoTags: ["行家", "客户"],
+    pillars: ["乌岽山", "清雅兰香", "汤感绵润"],
+    note: "茶汤里的兰香清雅，入口细润，咽下后仍能辨出淡淡花香。",
+    img: "reczz28ORwk0v9zl.jpg",
+    tier: 2
+  },
+  {
+    id: "t2_9",
+    name: "云南野生红茶",
+    cat: "红",
+    price: 600,
+    year: "高山春料",
+    spec: "礼盒装",
+    origin: "云南高海拔原始林",
+    brewTag: "盖碗冲泡 · 花果蜜香",
+    reason: "茶汤饱满，花果蜜香明显，杯凉后仍能闻见蜜香。",
+    whoTags: ["行家", "长辈", "客户"],
+    pillars: ["云南红茶", "花果蜜香", "汤感饱满"],
+    note: "云南红茶汤感饱满，花果香与蜜香相融。饮尽后，杯底留有甜香。",
+    img: "reczz28OPmGY51iD.jpg",
+    tier: 2
+  },
+
+  // ==================== 叁 · 1000–3000（9 款） ====================
+  {
+    id: "t3_1",
+    name: "2014 大自在（古树生普）",
+    cat: "生普",
+    price: 2700,
+    year: "2014",
+    spec: "400g/饼",
+    origin: "云南核心古茶山",
+    brewTag: "盖碗快出 · 回甘生津",
+    reason: "茶汤金黄明亮，滋味饱满，回甘生津。",
+    whoTags: ["行家", "重要", "客户"],
+    pillars: ["2014 年古树生普", "汤色金黄", "回甘生津"],
+    note: "这款 2014 年古树生普汤色金黄，滋味饱满，饮后回甘生津。盖碗快出，可细辨前后几泡的浓淡。",
+    img: "reczz28OXBHhrRBP.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_2",
+    name: "2010 博友 F8-101 普洱熟茶",
+    cat: "普",
+    price: 1500,
+    year: "2010",
+    spec: "357g/饼",
+    origin: "云南",
+    brewTag: "",
+    reason: "2010年渥堆熟成，次年由春海茶厂压制。",
+    whoTags: ["长辈", "客户", "重要"],
+    pillars: ["2010 年渥堆熟成", "2011 年压制", "357g/饼"],
+    note: "渥堆熟成于2010年，2011年由春海茶厂压制，规格357g/饼。",
+    img: "reczz28TaWquHu8A.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_3",
+    name: "佛国岩肉桂",
+    cat: "岩",
+    price: 2400,
+    year: "传统足火炭焙",
+    spec: "250g/包",
+    origin: "福建武夷山 · 佛国岩",
+    brewTag: "沸水盖碗 · 桂皮香鲜明",
+    reason: "桂皮香鲜明，茶汤厚实；多泡之后，可细辨果香。",
+    whoTags: ["行家", "重要", "客户"],
+    pillars: ["武夷山佛国岩", "桂皮香与果香", "传统炭焙"],
+    note: "佛国岩肉桂的桂皮香带一点辛意，入汤厚实。几道水过后，果香渐渐浮现。",
+    img: "reczz28WkpAqXmPx.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_4",
+    name: "2012 古树大叶",
+    cat: "白",
+    price: 2400,
+    year: "2012",
+    spec: "350g/饼",
+    origin: "福建政和 · 澄源翁溪",
+    brewTag: "可泡可煮 · 陈香与枣香",
+    reason: "茶汤稠滑，陈香与枣香相伴，可泡可煮。",
+    whoTags: ["行家", "长辈"],
+    pillars: ["2012 年白茶", "政和澄源翁溪", "稠滑汤感"],
+    note: "这款白茶用大叶茶青压制，汤感稠滑。盖碗冲泡可辨陈香，续煮时枣香渐显。",
+    img: "reczz28TaWquIVba.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_5",
+    name: "2017 柔驰（熟普）",
+    cat: "普",
+    price: 2100,
+    year: "2011茶青 / 2017压制",
+    spec: "400g/饼",
+    origin: "云南核心产区",
+    brewTag: "盖碗或紫砂壶冲泡 · 汤感细滑",
+    reason: "茶汤细滑，滋味柔和，余味绵长。",
+    whoTags: ["长辈", "客户", "行家"],
+    pillars: ["2011 年茶青", "2017 年压制", "柔滑汤感"],
+    note: "采用 2011 年茶青，2017 年压制成饼。茶汤柔滑，入口醇和，饮后余味绵长。",
+    img: "reczz28OXBHhpAXb.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_6",
+    name: "礼盒装 前“兔”似锦（普洱熟茶）",
+    cat: "普",
+    price: 1080,
+    year: "2008",
+    spec: "357g/饼",
+    origin: "云南勐海",
+    brewTag: "",
+    reason: "高海拔早春乔木茶与大树茶小黄片拼配，呈现真醇、润、甘的老熟茶风格。",
+    whoTags: ["长辈", "行家", "重要"],
+    pillars: ["前“兔”似锦", "2008 年 · 博友茶厂十五年陈", "357g/饼"],
+    note: "2006至2008年渥堆发酵，37个发酵仓参与拼配，传统渥堆、低温缓慢干燥。2008年生产，官网标注十五年陈（2008—2023），单饼醒茶盒装，357g/饼。",
+    img: "reczz28WkuPQEPLK.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_7",
+    name: "2013 新工艺白牡丹",
+    cat: "白",
+    price: 1200,
+    year: "2013",
+    spec: "300g/饼",
+    origin: "福建福鼎",
+    brewTag: "盖碗冲泡 · 清晰花果香",
+    reason: "轻揉后花果香较为清晰，茶汤醇滑。",
+    whoTags: ["行家", "女性", "客户"],
+    pillars: ["2013 年白茶", "轻揉工艺", "花果香与陈香"],
+    note: "在萎凋之外加入轻揉工序。茶汤醇滑，花果香清晰，饮后留有柔和陈香。",
+    img: "reczz28ORO1ihSRO.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_8",
+    name: "茶虎单丛",
+    cat: "乌",
+    price: 1200,
+    year: "老丛春茶",
+    spec: "250g/礼盒",
+    origin: "广东潮州 · 凤凰山",
+    brewTag: "盖碗快出 · 花香与回甘",
+    reason: "花香浓郁，汤感厚实，饮后喉间回甘。",
+    whoTags: ["行家", "客户"],
+    pillars: ["凤凰山单丛", "花香浓郁", "汤感厚实"],
+    note: "凤凰单丛的花香入汤，滋味饱满。数泡之后，喉间仍有回甘。",
+    img: "reczz28OXBHhplH7.jpg",
+    tier: 3
+  },
+  {
+    id: "t3_9",
+    name: "2015 陈府寿眉",
+    cat: "白",
+    price: 1070,
+    year: "2015",
+    spec: "350g/饼",
+    origin: "福建福鼎 · 陈府白茶",
+    brewTag: "盖碗冲泡或慢煮 · 枣香甘润",
+    reason: "寿眉带枣香与陈香，冬日慢煮，茶汤甘润。",
+    whoTags: ["长辈", "客户"],
+    pillars: ["2015 年寿眉", "枣香与陈香", "可泡可煮"],
+    note: "寿眉梗叶相连，慢煮时枣香渐显，茶汤柔润甘甜。冬日围炉，可以慢慢分饮。",
+    img: "reczz28OXBHhp5M5.jpg",
+    tier: 3
+  },
+
+  // ==================== 肆 · 3000–10000（3 款：1白 2普） ====================
+  {
+    id: "t4_1",
+    name: "2015 观照（熟普）",
+    cat: "普",
+    price: 6500,
+    year: "2015",
+    spec: "400g/饼",
+    origin: "云南临沧 · 古树春料",
+    brewTag: "盖碗或紫砂壶冲泡 · 醇厚陈香",
+    reason: "茶汤温润厚实，香气内敛，回味悠长。",
+    whoTags: ["重要", "行家", "长辈"],
+    pillars: ["2015 年熟普", "云南临沧", "温润厚实"],
+    note: "这款熟普入口醇厚，陈香不张扬，回味缓缓展开。",
+    img: "reczz28OXBHhs4v6.jpg",
+    tier: 4
+  },
+  {
+    id: "t4_2",
+    name: "2020 陈府白毫银针",
+    cat: "白",
+    price: 4950,
+    year: "2020",
+    spec: "250g/袋（配高定礼盒）",
+    origin: "福建福鼎核心产区",
+    brewTag: "盖碗冲泡 · 清鲜毫香",
+    reason: "芽头白毫细密，汤色浅杏，毫香清鲜，茶汤甜润。",
+    whoTags: ["重要", "女性", "长辈"],
+    pillars: ["2020 年白毫银针", "白毫细密", "清甜茶汤"],
+    note: "芽头白毫细密，冲泡后茶汤明亮如浅杏。杯中毫香清鲜，入口清甜。",
+    img: "reczz28TaWquIFQN.jpg",
+    tier: 4
+  },
+  {
+    id: "t4_4",
+    name: "2006 无水 · 方荣仓普洱熟饼",
+    cat: "普",
+    price: 3600,
+    year: "2006发酵 / 2015压制",
+    spec: "357g/饼",
+    origin: "云南勐海高山大叶种",
+    brewTag: "盖碗或紫砂壶冲泡 · 甜润陈香",
+    reason: "茶汤稠滑，陈香里带一点奶糖般的甜香，回甘绵长。",
+    whoTags: ["重要", "行家", "长辈"],
+    pillars: ["方荣仓熟饼", "陈香带甜", "汤感稠滑"],
+    note: "熟茶的陈香中带一点像奶糖的甜香。茶汤稠滑，饮后回甘。",
+    img: "recvyi3RhTxDBF.jpg",
+    tier: 4
+  },
+
+  // ==================== 伍 · 10000 以上（1 款） ====================
+  {
+    id: "t5_1",
+    name: "2005 荷野仙踪（熟普）",
+    cat: "普",
+    price: 12000,
+    year: "2005",
+    spec: "400g/饼 · 编号典藏",
+    origin: "云南",
+    brewTag: "盖碗或紫砂壶冲泡 · 荷香与木质陈香",
+    reason: "汤色红浓，入口醇厚，荷香与淡淡木质陈香相伴。",
+    whoTags: ["重要", "行家", "长辈"],
+    pillars: ["2005 年熟普", "荷香与木质陈香", "汤感醇厚柔滑"],
+    note: "此款熟普汤色红浓，茶汤醇厚柔滑。荷香与木质陈香交织，饮后余味绵长。",
+    img: "reczz28WlWDavlNC.jpg",
+    tier: 5
+  }
+];
+
+const TABLET_GIFT_PRODUCTS = {
+  t1_1: "reczz28TYyCMZjeA", t1_2: "reczz28TYyCMZMPX", t1_3: "reczz28TaWquHmsR",
+  t1_4: "reczz28ORO1iffjQ", t1_5: "reczz28TY63PACtp", t1_6: "reczz28Tf9rC96y1",
+  t2_1: "reczz28TaWquHud0", t2_2: "reczz28ORwk0svoX", t2_3: "reczz28TYyCMaFHl",
+  t2_4: "reczz28TaWquGPar", t2_5: "reczz28TaWquHAX9", t2_6: "reczz28TY63PDVuw",
+  t2_7: "reczz28WlYrhEZDl", t2_8: "reczz28TYyCMarhT", t2_9: "reczz28Tf9rC8GOu",
+  t3_1: "reczz28OXBHhrRBP", t3_2: "reczz28ORwk0vvJG", t3_3: "reczz28WkpAqXmPx",
+  t3_4: "reczz28TaWquIVba", t3_5: "reczz28OXBHhpAXb", t3_6: "reczz28OPmGY5jLK",
+  t3_7: "recvyi3RhTyLL5", t3_8: "reczz28TYyCMYiox",
+  t4_1: "reczz28OXBHhs4v6", t4_2: "reczz28TaWquIFQN", t4_4: "recvyi3RhTxDBF",
+  t5_1: "reczz28WlWDavlNC"
+};
+window.GIFTS.forEach(g => { g.tabletProductId = TABLET_GIFT_PRODUCTS[g.id] || ""; });
+
+window.BOXES = [{"no": "01", "id": "box_18", "price": 18, "sec": 1, "month": "孟春", "mat": "玄素铁韵", "name": "「私藏」玄墨手书铁匣", "colorName": "乌墨", "colorHex": "#2e3032", "img": "./images/3c0b06a0f8a7c74be2ec91db94cd02c8f4c59d7980533d1be83db92286ffe4e3.jpg", "fit": "cover", "pos": "center center", "bg": "#eceae6", "vignette": true, "budgetTags": ["500内"], "defaultTeaIdx": 0, "highlight": "玄墨匣面 · 朱签可手书", "reason": "玄墨匣面留一枚朱签，可亲笔记下茶名与年份。圆角与哑光匣面相衬，题签留白。", "craft": "哑光铁匣 · 可书写朱签", "shape": "357g 标准单饼 / 老白茶单饼", "includes": "玄墨铁匣、可手写「私藏茶」题签", "reuse": "可收纳茶签、便笺等小物。"}, {"no": "02", "id": "box_24", "price": 24, "sec": 1, "month": "仲春", "mat": "玄素铁韵", "name": "「宝相」象牙团花铁匣", "colorName": "凝脂", "colorHex": "#cbbba3", "img": "./images/97b007542423117cefc6b9721f4d124a62545da35e162eea4027dca9cf03073c.jpg", "fit": "cover", "pos": "center center", "bg": "#ceb9a6", "vignette": false, "budgetTags": ["500内"], "defaultTeaIdx": 1, "highlight": "象牙白描金 · 宝相团花", "reason": "象牙白匣面描一圈浅金，团花腰封与手提袋纹样相呼应。", "craft": "象牙白铁匣 · 浅金描边 · 团花腰封", "shape": "精品散茶袋装 / 200–300g 红茶·白牡丹", "includes": "象牙白铁匣、团花腰封、宽织带提袋", "reuse": "可收纳茶巾、发饰等小物。"}, {"no": "03", "id": "box_26", "price": 26, "sec": 1, "month": "季春", "mat": "玄素铁韵", "name": "「典藏」玄墨红签套匣", "colorName": "墨玉", "colorHex": "#2c3033", "img": "./images/1bcc2c3b4861eb8d10618ac5a9491609aa85586ea204a90cdb693d39323ebfad.jpg", "fit": "cover", "pos": "center center", "bg": "#eeece8", "vignette": true, "budgetTags": ["500内", "500-1k"], "defaultTeaIdx": 2, "highlight": "玄墨磨砂 · 朱红山水签", "reason": "玄墨匣面配朱红山水签，随匣附撒银纹样提袋。红签留在墨色匣面上，远山轮廓清晰。", "craft": "玄墨磨砂铁匣 · 朱红山水签 · 撒银纹样提袋", "shape": "357g / 400g 标准七子单饼", "includes": "玄墨铁匣、撒银纹样手提袋", "reuse": "可收纳茶签、茶巾或便笺。"}, {"no": "04", "id": "box_28", "price": 28, "sec": 2, "month": "孟夏", "mat": "竹木清供", "name": "「知音」原竹画框双款匣", "colorName": "竹黄", "colorHex": "#ad8b57", "img": "./images/19a7921d6acb02076f7017bc66a7b20dea3cbf8d66068ffcbdc2ea6ce3183f4b.jpg", "fit": "cover", "pos": "center 56%", "bg": "#1e1b18", "vignette": false, "variants": [{"label": "文人宋画四景", "dot": "#ad8b57", "img": "./images/19a7921d6acb02076f7017bc66a7b20dea3cbf8d66068ffcbdc2ea6ce3183f4b.jpg", "fit": "cover", "pos": "center 56%", "bg": "#1e1b18", "vignette": false}, {"label": "平安喜乐红福", "dot": "#b83b32", "img": "./images/ff59ce5ccb6464a765fb4306900159b8ab6096615a39a825e93e7e2a5568c875.jpg", "fit": "cover", "pos": "center 48%", "bg": "#1e1b18", "vignette": false}], "budgetTags": ["500-1k"], "defaultTeaIdx": 6, "highlight": "圆角竹框 · 宋画与红福", "reason": "圆角竹框内嵌画心，有宋画与红福两款。宋画款见远山茶案，红福款以朱红题字寄托平安喜乐。", "craft": "圆角竹框 · 嵌入式画心", "shape": "357g 标准单饼（文人画 / 平安福双款）", "includes": "画框礼匣，宋画与红福两款可选", "reuse": "可作为案头陈设，也可收纳便笺。"}, {"no": "05", "id": "box_32", "price": 32, "sec": 2, "month": "仲夏", "mat": "竹木清供", "name": "「茶初」黛青绒感漆匣", "colorName": "黛青", "colorHex": "#4d7870", "img": "./images/7649b64f6dcafe47b8331afd9860bffa82250b948f4a494fec3b9651cf5222c2.jpg", "fit": "cover", "pos": "center center", "bg": "#2b2017", "vignette": false, "budgetTags": ["500-1k"], "defaultTeaIdx": 10, "highlight": "黛青绒感 · 深棕底盒", "reason": "黛青绒感盖面配深棕底盒，烫金题字细而醒目。提袋以浅金色缎带收束。", "craft": "黛青绒感盖面 · 深棕底盒 · 浅金色缎带提袋", "shape": "357g 单饼 / 250g 高阶单丛·白牡丹", "includes": "黛青绒感方匣、云纹缎带手提袋", "reuse": "可收纳腕表、佩饰或茶则。"}, {"no": "06", "id": "box_36", "price": 36, "sec": 2, "month": "季夏", "mat": "竹木清供", "name": "「本物」苔绿圆竹编匣", "colorName": "苍苔", "colorHex": "#3e5435", "img": "./images/c12656a28b5364fccbd0155cf82eba454bc83f47c9f55a5dda7008200482832b.jpg", "fit": "contain", "pos": "center center", "bg": "#331715", "vignette": false, "budgetTags": ["500-1k", "1k-3k"], "defaultTeaIdx": 14, "highlight": "苔绿圆匣 · 木珠绳扣", "reason": "圆竹编匣以素绳绕木珠合盖，内置浅色漩涡纹托。苔绿盖面衬出侧壁的竹编纹理。", "craft": "圆形竹编侧壁 · 苔绿盖面 · 木珠绳扣 · 漩涡纹内托", "shape": "357g 标准圆饼普洱 / 十年老白茶", "includes": "圆竹编匣、浅色内托、苔绿提袋", "reuse": "可收纳茶巾、茶则等茶席小物。"}, {"no": "07", "id": "box_38", "price": 38, "sec": 3, "month": "孟秋", "mat": "山林画境", "name": "「本物」方竹禅意双色匣", "colorName": "霁红 / 苍苔", "colorHex": "#962822", "img": "./images/86a19c290f8bbceaee58cc49ce6d6d3048cd61db4940b10afe837e0c75d941a4.jpg", "fit": "contain", "pos": "center center", "bg": "#2c1312", "vignette": false, "variants": [{"label": "朱砂红款", "dot": "#962822", "img": "./images/86a19c290f8bbceaee58cc49ce6d6d3048cd61db4940b10afe837e0c75d941a4.jpg", "fit": "contain", "pos": "center center", "bg": "#2c1312", "vignette": false}, {"label": "苍苔绿款", "dot": "#3e5435", "img": "./images/49a704bdff40a2b90bdc05e0583631a4b74d75348fa3a94344f8708a88904a2a.jpg", "fit": "contain", "pos": "center center", "bg": "#301615", "vignette": false}], "budgetTags": ["1k-3k"], "defaultTeaIdx": 16, "highlight": "圆角方匣 · 红绿两色", "reason": "圆角方匣有红、绿两色，分别配深色和浅色漩涡纹内托。绳扣绕于木珠，匣面颜色与提袋相配。", "craft": "圆角竹编框 · 木珠绳扣 · 漩涡纹内托", "shape": "357g–400g 老茶单饼 / 佛国岩肉桂", "includes": "方竹编匣、漩涡纹内托、同色提袋", "reuse": "可收纳印章、茶签等小物。"}, {"no": "08", "id": "box_42", "price": 42, "sec": 3, "month": "仲秋", "mat": "山林画境", "name": "「清游」胡桃宋画方匣", "colorName": "胡桃", "colorHex": "#543726", "img": "./images/0d3d68c6637ef1d6b59b0ad26fc2e3d9a541571925b13ec8a29bb42461e75266.jpg", "fit": "cover", "pos": "center 50%", "bg": "#3c2b1f", "vignette": false, "variants": [{"label": "浅绛山水", "dot": "#6c7a6b", "img": "./images/0d3d68c6637ef1d6b59b0ad26fc2e3d9a541571925b13ec8a29bb42461e75266.jpg", "fit": "cover", "pos": "center 50%", "bg": "#3c2b1f", "vignette": false}, {"label": "梅枝扁舟", "dot": "#8f453b", "img": "./images/1d4e6f191d0d193bcc766554f0961511c66d992a2352b6f9808683b2673facd6.jpg", "fit": "cover", "pos": "center 50%", "bg": "#3c2b1f", "vignette": false}], "budgetTags": ["1k-3k"], "defaultTeaIdx": 20, "highlight": "胡桃色方框 · 两款画心", "reason": "胡桃色方框内置山水画心。浅绛山水见远山烟岚，梅枝扁舟见斜枝与孤舟。", "craft": "胡桃色方框 · 山水画心 · 天地盖", "shape": "357g–400g 古树大饼 / 2013 十年陈白茶", "includes": "山水画匣，浅绛山水与梅枝扁舟两款可选", "reuse": "可置于书架观赏，也可收纳笺纸。"}, {"no": "09", "id": "box_45", "price": 45, "sec": 3, "month": "季秋", "mat": "山林画境", "name": "「浮生」洒金朱红立匣", "colorName": "朱砂", "colorHex": "#b53a30", "img": "./images/7680846a0afa9492801e380f52643e10d1702517928b9fe340c466ec21041441.jpg", "fit": "contain", "pos": "center center", "bg": "#f7e3c5", "vignette": true, "budgetTags": ["1k-3k"], "defaultTeaIdx": 23, "highlight": "朱红洒金 · 半日闲题字", "reason": "朱红洒金封面题「偷得浮生半日闲」，配深色边框与提袋。红底上的金点随光可见。", "craft": "深色边框 · 洒金朱红行书封面", "shape": "双饼礼装 / 名山老茶·岩茶重磅礼盒", "includes": "朱红立式礼匣、炭黑宽织带提袋", "reuse": "可收纳茶巾、笺纸等小物。"}, {"no": "10", "id": "box_46", "price": 46, "sec": 4, "month": "孟冬", "mat": "锦画华章", "name": "「孔雀」宋锦浮雕双锦匣", "colorName": "靛青 / 绯红", "colorHex": "#2d4c66", "img": "./images/bf861b355c8e8bc220bcec40ff77e15370c44e50f1f2e9a3767473b178567c97.jpg", "fit": "cover", "pos": "center 56%", "bg": "#0b0a09", "vignette": false, "variants": [{"label": "黛青孔雀锦", "dot": "#2d4c66", "img": "./images/bf861b355c8e8bc220bcec40ff77e15370c44e50f1f2e9a3767473b178567c97.jpg", "fit": "cover", "pos": "center 56%", "bg": "#0b0a09", "vignette": false}, {"label": "绯红孔雀锦", "dot": "#a32620", "img": "./images/71ea937d43abc05da2e99a3df8022e4a4302927f1e0af734dc4a2c8d0bb8422a.jpg", "fit": "cover", "pos": "center 56%", "bg": "#0b0a09", "vignette": false}], "budgetTags": ["3k以上"], "defaultTeaIdx": 25, "highlight": "孔雀翎纹 · 朱红腰封", "reason": "孔雀翎纹与朱红腰封相映，有青色、绯红两款。浅木色边框衬出织纹的层次。", "craft": "浅木色宽框 · 立体孔雀翎纹 · 朱红腰封", "shape": "双饼套盒 / 250g 头采白毫银针 / 十年老普重礼", "includes": "孔雀纹横匣，青色与绯红两款可选", "reuse": "可作案头收纳匣。"}, {"no": "11", "id": "box_48", "price": 48, "sec": 4, "month": "仲冬", "mat": "锦画华章", "name": "「喫茶」素白浮雕画匣", "colorName": "栗褐", "colorHex": "#8a5c3a", "img": "./images/eb7a9dc8f87ddf5957cbf228772c9752654177760f216655c16ff99d66ebaee4.jpg", "fit": "contain", "pos": "center center", "bg": "#211d19", "vignette": false, "budgetTags": ["3k以上"], "defaultTeaIdx": 26, "highlight": "米白留空 · 浮雕「喫茶」", "reason": "米白匣面大幅留白，一侧题「喫茶」，配炭炉小景。木纹色边框为匣面收边。", "craft": "仿胡桃木纹边框 · 米白匣面 · 浮雕题字", "shape": "400g 临沧古树熟普 / 2020 头采白毫银针", "includes": "素白画匣、「喫好茶」题签、同款提袋", "reuse": "可收纳茶巾、茶签等小物。"}, {"no": "12", "id": "box_56", "price": 56, "sec": 4, "month": "季冬", "mat": "锦画华章", "name": "「喜眉」花鸟画卷大礼匣", "colorName": "丹红", "colorHex": "#c73c2e", "img": "./images/fb5457de474a2201c1cb3dc0215accf5239eda024850d5d566db1ffa3c1c28c6.jpg", "fit": "contain", "pos": "center center", "bg": "#1d1814", "vignette": false, "budgetTags": ["3k以上"], "defaultTeaIdx": 27, "highlight": "朱红洒金 · 梅枝双鹊", "reason": "朱红匣面配梅枝双鹊图，礼袋题「若无闲事挂心头，便是人间好时节」。", "craft": "仿古木纹围边 · 朱红洒金 · 梅枝双鹊画面", "shape": "2005 荷野仙踪万元孤品 / 双饼顶配古树重礼", "includes": "花鸟画卷礼匣、题字礼袋", "reuse": "可作案头收纳匣，放置茶巾、笺纸等小物。"}];
+
+
+const MASTER_ARTS = {"bamboo_fujian": "./images/65b3460bddb0271d50693b404335d7293b82e59677f69e292bea1954a546de77.jpg", "bamboo_lingnan": "./images/8a42217538523a4e87f69fd81eb9de1521ec75e465a8c75c4cade3acc6df03e2.jpg", "bamboo_ink": "./images/b3e3a0f3d4f23cbd5bd21b3dadd03a93e17178220bdc5c0e8ed05e56fe2c1569.jpg", "orchid_fujian": "./images/87e121372cc532e48e5ef4462e92c6bdb49d0c3150d3af369c34b186ed17ad57.jpg", "orchid_south": "./images/fb5660658de2f07af739339e83dbdd87f67448aa8b9babee3b1db6aa7a594e56.jpg", "plum_fujian": "./images/1047cccff26f52b5690acd56372298b3c717c0bf0b7ea7e184e0952a6fac7760.jpg", "plum_gongbi": "./images/6af3cf0621fce0fd4267354736c9829297761799a286f9e7bfdaeb29cc9bb8fc.jpg", "chrys_all": "./images/72b76d7291fc3428c718f4ca5af5778c7d266c1e392c9477c2c34f19384e0b3f.jpg", "pine_yunnan": "./images/0dda822cb8970bd1dbd07d92ee5343784053bc6c4f09e6b936394b4a6460b591.jpg"};
+
+function resolveRegionalMasterArt(g) {
+  const o = g.origin || "";
+  if (g.tier === 1) {
+    if (o.includes("福建")) return { img: MASTER_ARTS.bamboo_fujian, motif: "竹" };
+    if (o.includes("广东")) return { img: MASTER_ARTS.bamboo_lingnan, motif: "竹" };
+    if (o.includes("广西")) return { img: MASTER_ARTS.bamboo_ink, motif: "竹" };
+    if (o.includes("安徽")) return { img: MASTER_ARTS.bamboo_ink, motif: "竹" };
+    return { img: MASTER_ARTS.bamboo_ink, motif: "竹" };
+  }
+  if (g.tier === 2) {
+    if (o.includes("福建")) return { img: MASTER_ARTS.orchid_fujian, motif: "兰" };
+    if (o.includes("广东")) return { img: MASTER_ARTS.orchid_south, motif: "兰" };
+    if (o.includes("湖南")) return { img: MASTER_ARTS.orchid_south, motif: "兰" };
+    if (o.includes("台湾")) return { img: MASTER_ARTS.orchid_fujian, motif: "兰" };
+    return { img: MASTER_ARTS.orchid_south, motif: "兰" };
+  }
+  if (g.tier === 3) {
+    if (o.includes("福建")) return { img: MASTER_ARTS.plum_fujian, motif: "梅" };
+    if (o.includes("广东")) return { img: MASTER_ARTS.plum_gongbi, motif: "梅" };
+    if (o.includes("湖南")) return { img: MASTER_ARTS.plum_fujian, motif: "梅" };
+    return { img: MASTER_ARTS.plum_gongbi, motif: "梅" };
+  }
+  if (g.tier === 4) {
+    if (o.includes("福建")) return { img: MASTER_ARTS.chrys_all, motif: "菊" };
+    return { img: MASTER_ARTS.chrys_all, motif: "菊" };
+  }
+  return { img: MASTER_ARTS.pine_yunnan, motif: "松" };
+}
+
+const CAT_NAMES = { "岩": "岩茶", "乌": "乌龙茶", "红": "红茶", "白": "白茶", "生普": "云南生普", "熟普": "云南熟普", "黑": "黑茶" };
+const TEA_CATEGORY_ORDER = ["岩", "乌", "红", "白", "生普", "熟普", "黑"];
+const teaCategoryKey = cat => cat === "普" ? "熟普" : cat;
+const teaCategoryRank = cat => {
+  const rank = TEA_CATEGORY_ORDER.indexOf(teaCategoryKey(cat));
+  return rank < 0 ? TEA_CATEGORY_ORDER.length : rank;
+};
+const BREW_PRESETS = {
+  "岩":  { ware: "白瓷盖碗", temp: "100℃ 滚沸高冲", ratio: "8g / 110ml", rhythm: "前三泡快出，岩骨花香层层递进" },
+  "乌":  { ware: "薄胎盖碗 / 朱泥壶", temp: "98–100℃ 沸水", ratio: "7g / 110ml", rhythm: "沿杯壁低斟快出，蜜韵高扬" },
+  "红":  { ware: "盖碗 / 玻璃杯", temp: "90–95℃ 柔和注水", ratio: "5g / 150ml", rhythm: "前两泡 10 秒出汤，甘甜顺滑" },
+  "白":  { ware: "盖碗 / 陶壶煮饮", temp: "95–100℃ 沸水", ratio: "5–6g / 150ml", rhythm: "前五泡清润，尾水可入壶慢煮" },
+  "生普": { ware: "白瓷盖碗", temp: "95–100℃", ratio: "约 5–6g / 110ml", rhythm: "前几泡快出，之后按茶汤浓淡延长时间" },
+  "熟普": { ware: "紫砂壶 / 厚壁盖碗", temp: "100℃ 沸水润茶", ratio: "7–8g / 150ml", rhythm: "温润洗茶两遍，汤色红浓如琥珀" },
+  "黑":  { ware: "紫砂壶 / 煮茶壶", temp: "100℃ 沸水冲煮", ratio: "8g / 180ml", rhythm: "洗茶后可闷泡或微火煮饮，醇厚回甘" }
+};
+
+// 按商品实拍核对无外盒、外筒或罐的纸包单饼；礼匣形制仅用于筛选预算候选。
+const CAKE_BOX_OPTIONS = {
+  box_18: { shape: "357g 标准单饼 / 老白茶单饼", teas: ["t2_2", "t3_7", "t3_9"] },
+  box_26: { shape: "357g / 400g 标准七子单饼", teas: ["t2_2", "t3_1", "t3_5", "t4_1", "t5_1"] },
+  box_28: { shape: "357g 标准单饼", teas: ["t2_2"] },
+  box_32: { shape: "357g 单饼", teas: ["t2_2"] },
+  box_36: { shape: "357g 标准圆饼普洱 / 老白茶单饼", teas: ["t2_2", "t3_7", "t3_9"] },
+  box_38: { shape: "357g–400g 老茶单饼", teas: ["t2_2", "t3_1", "t3_5", "t4_1", "t5_1"] },
+  box_42: { shape: "357g–400g 古树大饼 / 2013 年老白茶单饼", teas: ["t3_1", "t3_7", "t4_1"] },
+  box_45: { shape: "双饼礼匣，内托尺寸需门店确认" },
+  box_46: { shape: "双饼礼匣，内托尺寸需门店确认" },
+  box_48: { shape: "400g 临沧古树熟普单饼", teas: ["t4_1"] },
+  box_56: { shape: "荷野仙踪单饼 / 双饼礼匣", teas: ["t5_1"] }
+};
+function canQuotePair(tea, box) {
+  return Boolean(tea && box && /^\d+g\/饼(?: · 编号典藏)?$/.test(tea.spec) && CAKE_BOX_OPTIONS[box.id]?.teas?.includes(tea.id));
+}
+
+const money = n => "¥" + Number(n).toLocaleString("zh-CN");
+let activeVolume = "tea"; // "tea" | "box"
+let teaCat = "all", teaWho = "all";
+let boxMat = "all";
+const variantSelection = {};
+const pickedTeaIds = new Set();
+const pickedBoxIds = new Set();
+const pickedTeaQty = Object.create(null);
+const pickedBoxQty = Object.create(null);
+let giftOrderRequestId = "";
+let giftOrderSubmitting = false;
+let modalMode = "tea";
+let activeTea = null;
+let activeBox = null;
+let loupeEnabled = false;
+
+// 五经宋院体工笔册页真迹映射（与礼匣1:1装裱画框完全统一调性）
+const WUJING_ART = {
+  1: { img: "./images/115e97bffd28bab983ead04fbc963b4441068faf38007806e70551c9d484dbba.jpg", seal: "清风竹", title: "宋院体工笔 · 新篁翠竹册页" },
+  2: { img: "./images/76df901808ef92d8a8eccf34249b47271ad61b8cfe2ba4c37803d4b6c91bdf9c.jpg", seal: "空谷兰", title: "宋院体工笔 · 苔石幽兰册页" },
+  3: { img: "./images/1e891fe64a37cd82c852ecfb27f1bceaf2524325897f7d05947f2e9675bf339b.jpg", seal: "踏雪梅", title: "宋院体工笔 · 山茶白梅双禽" },
+  4: { img: "./images/0e5ad5a113e552dad0d80bd6ce5fd0855afaed78672e2b93c6ab23ee6c80f95d.jpg", seal: "魏紫芳", title: "宋院体工笔 · 折枝牡丹册页" },
+  5: { img: "./images/213dc26eb16e22e755b9965107d2b233fee5472317ddd8c9ba78e806cbc07d9f.jpg", seal: "岁寒松", title: "宋院体工笔 · 虬枝古松册页" }
+};
+let animFrameId = null;
+function startGoldDustAnimation(canvasEl) {
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  if (!canvasEl) return;
+  const ctx = canvasEl.getContext("2d");
+  const rect = canvasEl.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = rect.width || 360, h = rect.height || 360;
+  canvasEl.width = w * dpr;
+  canvasEl.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const particles = Array.from({ length: 18 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 0.7 + Math.random() * 1.5,
+    vy: 0.14 + Math.random() * 0.24,
+    vx: (Math.random() - 0.5) * 0.16,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.18 + Math.random() * 0.34
+  }));
+  function tick(t) {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.y -= p.vy;
+      p.x += p.vx + Math.sin(t * 0.0008 + p.phase) * 0.12;
+      if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+      if (p.x < -8) p.x = w + 8;
+      if (p.x > w + 8) p.x = -8;
+      const a = p.alpha * (0.65 + 0.35 * Math.sin(t * 0.0018 + p.phase));
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
+      grad.addColorStop(0, `rgba(218, 186, 118, ${a})`);
+      grad.addColorStop(1, "rgba(218, 186, 118, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    animFrameId = requestAnimationFrame(tick);
+  }
+  animFrameId = requestAnimationFrame(tick);
+}
+
+const museumApp = document.getElementById("museumApp");
+const guideFab = document.getElementById("guideFab");
+const guideDrawer = document.getElementById("guideDrawer");
+const guideBackdrop = document.getElementById("guideBackdrop");
+const filterBarWrap = document.getElementById("filterBarWrap");
+const activeFilterText = document.getElementById("activeFilterText");
+const dockSummary = document.getElementById("dockSummary");
+
+function openGuide() { guideDrawer.classList.add("open"); guideBackdrop.classList.add("open"); }
+function closeGuide() { guideDrawer.classList.remove("open"); guideBackdrop.classList.remove("open"); }
+guideFab.addEventListener("click", openGuide);
+document.getElementById("guideClose").addEventListener("click", closeGuide);
+guideBackdrop.addEventListener("click", closeGuide);
+
+function getActiveVariant(b) {
+  if (!b.variants || !b.variants.length) return null;
+  const idx = variantSelection[b.id] || 0;
+  return b.variants[idx] || b.variants[0];
+}
+function getBoxDisplay(b) {
+  const v = getActiveVariant(b);
+  if (v) return { src: v.img, fit: v.fit || b.fit, pos: v.pos || b.pos, bg: v.bg || b.bg, vignette: v.vignette ?? b.vignette, label: v.label };
+  return { src: b.img, fit: b.fit || "cover", pos: b.pos || "center center", bg: b.bg || "#ece8e0", vignette: !!b.vignette, label: "" };
+}
+
+function initAllCounts() {
+  document.querySelectorAll("#teaCatFilters .f-btn").forEach(btn => {
+    const c = btn.getAttribute("data-cat");
+    const cnt = c === "all" ? window.GIFTS.length : window.GIFTS.filter(g => teaCategoryKey(g.cat) === c).length;
+    const label = btn.textContent.replace(/\d+$/, "").trim();
+    btn.innerHTML = `${label}<span class="cnt">${cnt}</span>`;
+  });
+  document.querySelectorAll("#teaWhoFilters .f-btn").forEach(btn => {
+    const w = btn.getAttribute("data-who");
+    const cnt = w === "all" ? window.GIFTS.length : window.GIFTS.filter(g => (g.whoTags || []).includes(w)).length;
+    const label = btn.textContent.replace(/\d+$/, "").trim();
+    btn.innerHTML = `${label}<span class="cnt">${cnt}</span>`;
+  });
+  document.querySelectorAll("#boxMatFilters .f-btn").forEach(btn => {
+    const m = btn.getAttribute("data-mat");
+    const cnt = m === "all" ? window.BOXES.length : window.BOXES.filter(b => b.mat === m).length;
+    const label = btn.textContent.replace(/\d+$/, "").trim();
+    btn.innerHTML = `${label}<span class="cnt">${cnt}</span>`;
+  });
+}
+
+function syncTray(refreshCheckout = true) {
+  const dock = document.getElementById("trayDock");
+  const teas = window.GIFTS.filter(g => pickedTeaIds.has(g.id));
+  const boxes = window.BOXES.filter(b => pickedBoxIds.has(b.id));
+  const totalCnt = teas.reduce((n, g) => n + Number(pickedTeaQty[g.id] || 1), 0)
+    + boxes.reduce((n, b) => n + Number(pickedBoxQty[b.id] || 1), 0);
+  if (!totalCnt) {
+    dock.classList.remove("show");
+  } else {
+    dock.classList.add("show");
+    document.getElementById("trayBadge").textContent = `已选 ${totalCnt} 件`;
+    const names = [
+      ...teas.map(g => `${g.name}×${pickedTeaQty[g.id] || 1}`),
+      ...boxes.map(b => { const v = getActiveVariant(b); return `${b.name}${v ? "·" + v.label : ""}×${pickedBoxQty[b.id] || 1}`; })
+    ];
+    document.getElementById("trayNames").textContent = names.join(" · ");
+    const sum = teas.reduce((s, g) => s + g.price * Number(pickedTeaQty[g.id] || 1), 0)
+      + boxes.reduce((s, b) => s + b.price * Number(pickedBoxQty[b.id] || 1), 0);
+    document.getElementById("traySum").textContent = money(sum);
+  }
+  document.querySelectorAll(".pick-pill[data-kind='tea']").forEach(btn => {
+    const id = btn.getAttribute("data-id");
+    const has = pickedTeaIds.has(id);
+    btn.classList.toggle("picked", has);
+    btn.textContent = has ? "★ 已加入备选" : "☆ 加入备选";
+  });
+  document.querySelectorAll(".pick-pill[data-kind='box']").forEach(btn => {
+    const id = btn.getAttribute("data-id");
+    const has = pickedBoxIds.has(id);
+    btn.classList.toggle("picked", has);
+    btn.textContent = has ? "★ 已加入备选" : "☆ 加入备选";
+  });
+  if (modalMode === "tea" && activeTea) {
+    const mb = document.getElementById("miPickBtn");
+    const has = pickedTeaIds.has(activeTea.id);
+    mb.classList.toggle("picked", has);
+    mb.textContent = has ? "✓ 已加入备选" : "+ 加入备选";
+  } else if (modalMode === "box" && activeBox) {
+    const mb = document.getElementById("miPickBtn");
+    const has = pickedBoxIds.has(activeBox.id);
+    mb.classList.toggle("picked", has);
+    mb.textContent = has ? "✓ 已加入备选" : "+ 加入备选";
+  }
+  if (refreshCheckout && document.getElementById("checkoutBackdrop").classList.contains("open")) renderCheckoutLines();
+}
+
+function toggleTeaPick(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (pickedTeaIds.has(id)) { pickedTeaIds.delete(id); delete pickedTeaQty[id]; }
+  else { pickedTeaIds.add(id); pickedTeaQty[id] = 1; }
+  giftOrderRequestId = "";
+  syncTray();
+}
+function toggleBoxPick(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (pickedBoxIds.has(id)) { pickedBoxIds.delete(id); delete pickedBoxQty[id]; }
+  else { pickedBoxIds.add(id); pickedBoxQty[id] = 1; }
+  giftOrderRequestId = "";
+  syncTray();
+}
+
+function updatePickedQty(kind, id, raw, input) {
+  const qty = Math.max(1, Math.min(99, Number.parseInt(raw, 10) || 1));
+  (kind === "tea" ? pickedTeaQty : pickedBoxQty)[id] = qty;
+  if (input) input.value = String(qty);
+  giftOrderRequestId = "";
+  syncTray(false);
+  const product = kind === "tea" ? window.GIFTS.find(g => g.id === id) : window.BOXES.find(b => b.id === id);
+  const linePrice = input && input.closest(".checkout-line")?.querySelector(".checkout-line-price");
+  if (product && linePrice) linePrice.textContent = money(product.price * qty);
+  const total = window.GIFTS.filter(g => pickedTeaIds.has(g.id)).reduce((s, g) => s + g.price * Number(pickedTeaQty[g.id] || 1), 0)
+    + window.BOXES.filter(b => pickedBoxIds.has(b.id)).reduce((s, b) => s + b.price * Number(pickedBoxQty[b.id] || 1), 0);
+  document.getElementById("checkoutTotal").textContent = money(total);
+}
+
+function giftOrderLines() {
+  return [
+    ...window.GIFTS.filter(g => pickedTeaIds.has(g.id)).map(g => ({ type: "tea", id: g.id, qty: Number(pickedTeaQty[g.id] || 1) })),
+    ...window.BOXES.filter(b => pickedBoxIds.has(b.id)).map(b => {
+      const v = getActiveVariant(b);
+      return { type: "box", id: b.id, qty: Number(pickedBoxQty[b.id] || 1), variant: v ? v.label : "" };
+    })
+  ];
+}
+
+function selectVariant(boxId, vIdx, ev) {
+  if (ev) ev.stopPropagation();
+  variantSelection[boxId] = vIdx;
+  giftOrderRequestId = "";
+  const b = window.BOXES.find(x => x.id === boxId);
+  if (!b) return;
+  const info = getBoxDisplay(b);
+  const imgEl = document.getElementById(`img-${boxId}`);
+  const frameEl = document.getElementById(`frame-${boxId}`);
+  if (imgEl && frameEl) {
+    imgEl.style.opacity = "0.35";
+    setTimeout(() => {
+      imgEl.src = info.src;
+      imgEl.style.objectFit = info.fit;
+      imgEl.style.objectPosition = info.pos;
+      frameEl.style.background = info.bg;
+      imgEl.style.opacity = "1";
+    }, 100);
+  }
+  document.querySelectorAll(`.v-pill[data-box="${boxId}"]`).forEach(p => {
+    p.classList.toggle("active", Number(p.getAttribute("data-vidx")) === vIdx);
+  });
+  if (modalMode === "box" && activeBox && activeBox.id === boxId) renderBoxModalVisual(b);
+  syncTray();
+}
+
+let revealObs = null;
+function setupScrollChoreography() {
+  if (revealObs) revealObs.disconnect();
+  const cards = document.querySelectorAll(".artifact-card");
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach(c => c.classList.add("reveal-in"));
+    return;
+  }
+  revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove("reveal-pending");
+        entry.target.classList.add("reveal-in");
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+
+  cards.forEach((c, idx) => {
+    c.style.transitionDelay = `${(idx % 3) * 75}ms`;
+    const rect = c.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) c.classList.add("reveal-in");
+    else {
+      c.classList.add("reveal-pending");
+      revealObs.observe(c);
+    }
+  });
+}
+
+function renderHeroStele() {
+  const stele = document.getElementById("heroStele");
+  if (activeVolume === "tea") {
+    stele.innerHTML = `
+      <div class="stele-head">
+        <span class="stele-label">FIVE TEA PAVILIONS</span>
+        <span class="stele-sub">五厅导览</span>
+      </div>
+      <div class="stele-rows">
+        <div class="stele-row" data-jump="tea-sec-1"><span class="sr-name">壹 · 轻礼雅伴</span><span class="sr-desc">风竹映素墙 · 6 款伴手茶</span><span class="sr-price">¥88–398</span></div>
+        <div class="stele-row" data-jump="tea-sec-2"><span class="sr-name">贰 · 访友问候</span><span class="sr-desc">天青映幽兰 · 9 款礼茶</span><span class="sr-price">¥600–990</span></div>
+        <div class="stele-row" data-jump="tea-sec-3"><span class="sr-name">叁 · 郑重致意</span><span class="sr-desc">白梅映旧宣 · 9 款礼茶</span><span class="sr-price">¥1,070–2,700</span></div>
+        <div class="stele-row" data-jump="tea-sec-4"><span class="sr-name">肆 · 陈香毫韵</span><span class="sr-desc">东篱秋菊 · 3 款礼茶</span><span class="sr-price">¥3,600–6,500</span></div>
+        <div class="stele-row" data-jump="tea-sec-5"><span class="sr-name">伍 · 岁寒藏茶</span><span class="sr-desc">岁寒松影 · 2005 荷野仙踪</span><span class="sr-price">¥12,000</span></div>
+      </div>
+    `;
+  } else {
+    stele.innerHTML = `
+      <div class="stele-head">
+        <span class="stele-label">FOUR GIFT BOX HALLS</span>
+        <span class="stele-sub">四序雅匣</span>
+      </div>
+      <div class="stele-rows">
+        <div class="stele-row" data-jump="box-sec-1"><span class="sr-name">壹 · 玄素铁韵</span><span class="sr-desc">素墙衬墨色 · 手书朱签与团花</span><span class="sr-price">¥18 – 26</span></div>
+        <div class="stele-row" data-jump="box-sec-2"><span class="sr-name">贰 · 竹木清供</span><span class="sr-desc">天青映竹色 · 圆角画框与竹编</span><span class="sr-price">¥28 – 36</span></div>
+        <div class="stele-row" data-jump="box-sec-3"><span class="sr-name">叁 · 山林画境</span><span class="sr-desc">烟岚映旧宣 · 方竹、画心与行书</span><span class="sr-price">¥38 – 45</span></div>
+        <div class="stele-row" data-jump="box-sec-4"><span class="sr-name">肆 · 锦画华章</span><span class="sr-desc">纹样入冬厅 · 孔雀翎纹与梅枝双鹊</span><span class="sr-price">¥46 – 56</span></div>
+      </div>
+    `;
+  }
+  stele.querySelectorAll(".stele-row").forEach(r => {
+    r.addEventListener("click", () => jumpToHall(r.getAttribute("data-jump")));
+  });
+}
+
+function renderTeaVolume() {
+  museumApp.innerHTML = "";
+  let total = 0;
+  const renderedIds = [];
+
+  TEA_TIERS.forEach(t => {
+    const items = window.GIFTS.filter(g => {
+      if (g.tier !== t.id) return false;
+      if (teaCat !== "all" && teaCategoryKey(g.cat) !== teaCat) return false;
+      if (teaWho !== "all" && !(g.whoTags || []).includes(teaWho)) return false;
+      return true;
+    }).sort((a, b) => teaCategoryRank(a.cat) - teaCategoryRank(b.cat));
+    if (!items.length) return;
+    total += items.length;
+    renderedIds.push(t.id);
+
+    if (t.id === 4 && renderedIds.some(id => id < 4)) {
+      const corridor = document.createElement("div");
+      corridor.className = "hall-corridor";
+      corridor.innerHTML = `
+        <div class="corridor-content">
+          <div class="corridor-quote"><span class="shoujin-center">菊影入席 · 陈香渐深</span></div>
+          <div class="corridor-sub">THE WINTER COLLECTION</div>
+        </div>
+      `;
+      museumApp.appendChild(corridor);
+    }
+
+    const secEl = document.createElement("section");
+    secEl.className = `hall-band ${t.tone}`;
+    secEl.id = `tea-sec-${t.id}`;
+    const g1 = t.ghost ? `<div class="hall-ghost-art ${t.ghost}" aria-hidden="true"></div>` : "";
+    const g2 = t.ghost2 ? `<div class="hall-ghost-art-2 ${t.ghost2}" aria-hidden="true"></div>` : "";
+    const singleCls = (t.single && items.length === 1) ? "single-center" : "";
+
+    secEl.innerHTML = `
+      ${g1}${g2}
+      <div class="hall-inner">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-vert-tag">${t.vert}</span>
+            <div class="sec-title-col">
+              <h2><span class="shoujin">${t.name}</span></h2>
+              <span class="sec-sub">${t.sub}</span>
+            </div>
+          </div>
+          <span class="sec-price-range">${t.range}</span>
+        </div>
+        <div class="gallery-grid ${singleCls}" id="tea-grid-${t.id}"></div>
+        <div class="curator-colophon">
+          <div>${t.note}</div>
+          <div class="colophon-art-ref">${t.artRef}</div>
+        </div>
+      </div>
+    `;
+
+    const grid = secEl.querySelector(`#tea-grid-${t.id}`);
+    items.forEach(g => {
+      const picked = pickedTeaIds.has(g.id);
+      const card = document.createElement("article");
+      card.className = "artifact-card";
+      const catLabel = CAT_NAMES[teaCategoryKey(g.cat)] || g.cat;
+      const detailControl = g.tabletProductId
+        ? `<a class="tablet-detail-link" href="/tablet#detail-${encodeURIComponent(g.tabletProductId)}" target="_blank" rel="noopener">平板看详情</a>`
+        : `<button type="button" class="tablet-detail-link disabled" disabled title="点单端没有这款礼茶的现售档案">暂无同款档案</button>`;
+      card.innerHTML = `
+        <div class="card-brow">
+          <span class="cb-no">${g.id === "t2_2" ? "云南熟普·2008/2011" : g.id === "t3_2" ? "云南熟普·2010/2011" : `${catLabel} · ${g.year || g.spec}`}</span>
+          <span class="cb-color"><i class="cb-dot" style="background:${t.colorHex}"></i>${t.wujing}</span>
+        </div>
+        <div class="tea-frame">
+          <div class="tea-emblem">
+            <div class="tea-seal-ring"><span class="tea-cat-char">${teaCategoryKey(g.cat)}</span></div>
+            <div class="tea-origin-mini">${g.origin}</div>
+           </div>
+          ${window.TEA_REAL_PHOTOS[g.id] ? `<img loading="lazy" decoding="async" src="${window.TEA_REAL_PHOTOS[g.id]}" alt="${g.name}">` : (g.img ? `<img loading="lazy" decoding="async" src="images/${g.img}" alt="${g.name}" onerror="this.style.display='none';">` : "")}
+        </div>
+        <div class="placard">
+          <div class="placard-top">
+            <h3>${g.name}</h3>
+            <span class="placard-price">${money(g.price)}</span>
+          </div>
+          <div class="craft-poetic">${g.reason}</div>
+          <div class="placard-actions">
+            <span class="who-mini">${g.spec}</span>
+            ${detailControl}
+            <button type="button" class="pick-pill ${picked ? 'picked' : ''}" data-kind="tea" data-id="${g.id}">${picked ? '★ 已加入备选' : '☆ 加入备选'}</button>
+          </div>
+        </div>
+      `;
+      card.querySelector(".pick-pill").addEventListener("click", ev => toggleTeaPick(g.id, ev));
+      card.querySelector(".tablet-detail-link")?.addEventListener("click", ev => ev.stopPropagation());
+      card.addEventListener("click", () => openTeaModal(g, t));
+      grid.appendChild(card);
+    });
+    museumApp.appendChild(secEl);
+  });
+
+  const filtered = (teaCat !== "all" || teaWho !== "all");
+  guideFab.classList.toggle("has-filter", filtered);
+  dockSummary.textContent = filtered ? `当前筛选共展陈 ${total} 款礼茶` : `共展陈 ${total} 款岁末礼茶`;
+  if (filtered) {
+    filterBarWrap.style.display = "block";
+    const parts = [];
+    if (teaCat !== "all") parts.push(`茶类：${CAT_NAMES[teaCat] || teaCat}`);
+    if (teaWho !== "all") parts.push(`赠礼：${document.querySelector("#teaWhoFilters .active").firstChild.textContent}`);
+    activeFilterText.textContent = `筛选条件（${parts.join(" · ")}）— 共展陈 ${total} 款礼茶`;
+  } else {
+    filterBarWrap.style.display = "none";
+  }
+  setupScrollChoreography();
+}
+
+function renderBoxVolume() {
+  museumApp.innerHTML = "";
+  let total = 0;
+  const renderedIds = [];
+
+  BOX_SECTIONS.forEach(s => {
+    const items = window.BOXES.filter(b => b.sec === s.id && (boxMat === "all" || b.mat === boxMat));
+    if (!items.length) return;
+    total += items.length;
+    renderedIds.push(s.id);
+
+    if (s.id === 4 && renderedIds.some(id => id < 4)) {
+      const corridor = document.createElement("div");
+      corridor.className = "hall-corridor";
+      corridor.innerHTML = `
+        <div class="corridor-content">
+          <div class="corridor-quote"><span class="shoujin-center">冬日锦纹 · 匣留案头</span></div>
+          <div class="corridor-sub">THE WINTER COLLECTION</div>
+        </div>
+      `;
+      museumApp.appendChild(corridor);
+    }
+
+    const secEl = document.createElement("section");
+    secEl.className = `hall-band ${s.tone}`;
+    secEl.id = `box-sec-${s.id}`;
+    const ghostLayer = s.ghost ? `<div class="hall-ghost-art ${s.ghost}" aria-hidden="true"></div>` : "";
+    secEl.innerHTML = `
+      ${ghostLayer}
+      <div class="hall-inner">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <span class="sec-vert-tag">${s.vert}</span>
+            <div class="sec-title-col">
+              <h2><span class="shoujin">${s.name}</span></h2>
+              <span class="sec-sub">${s.sub}</span>
+            </div>
+          </div>
+          <span class="sec-price-range">${s.range}</span>
+        </div>
+        <div class="gallery-grid" id="box-grid-${s.id}"></div>
+        <div class="curator-colophon">
+          <div>${s.note}</div>
+          <div class="colophon-art-ref">${s.artRef}</div>
+        </div>
+      </div>
+    `;
+
+    const grid = secEl.querySelector(`#box-grid-${s.id}`);
+    items.forEach(b => {
+      const picked = pickedBoxIds.has(b.id);
+      const disp = getBoxDisplay(b);
+      const curVIdx = variantSelection[b.id] || 0;
+      const variantsHtml = (b.variants && b.variants.length)
+        ? `<div class="variant-bar">${b.variants.map((v, idx) => `
+            <button type="button" class="v-pill ${idx === curVIdx ? 'active' : ''}" data-box="${b.id}" data-vidx="${idx}">
+              <i class="v-dot" style="background:${v.dot}"></i>${v.label}
+            </button>`).join("")}
+          </div>`
+        : "";
+
+      const card = document.createElement("article");
+      card.className = "artifact-card";
+      card.innerHTML = `
+        <div class="card-brow">
+          <span class="cb-no">NO.${b.no} · ${b.month}</span>
+          <span class="cb-color"><i class="cb-dot" style="background:${b.colorHex}"></i>${b.colorName}</span>
+        </div>
+        <div class="photo-frame ${disp.vignette ? 'soft-vignette' : ''}" id="frame-${b.id}" style="background:${disp.bg};">
+          <img id="img-${b.id}" loading="lazy" decoding="async" src="${disp.src}" alt="${b.name}" style="object-fit:${disp.fit};object-position:${disp.pos};">
+        </div>
+        <div class="placard">
+          <div class="placard-top">
+            <h3>${b.name}</h3>
+            <span class="placard-price">${money(b.price)}</span>
+          </div>
+          <div class="craft-poetic">${b.highlight}</div>
+          <div class="placard-actions">
+            ${variantsHtml}
+            <button type="button" class="pick-pill ${picked ? 'picked' : ''}" data-kind="box" data-id="${b.id}">${picked ? '★ 已加入备选' : '☆ 加入备选'}</button>
+          </div>
+        </div>
+      `;
+      card.querySelector(".pick-pill").addEventListener("click", ev => toggleBoxPick(b.id, ev));
+      card.querySelectorAll(".v-pill").forEach(btn => {
+        btn.addEventListener("click", ev => selectVariant(b.id, Number(btn.getAttribute("data-vidx")), ev));
+      });
+      card.addEventListener("click", () => openBoxModal(b));
+      grid.appendChild(card);
+    });
+    museumApp.appendChild(secEl);
+  });
+
+  const filtered = boxMat !== "all";
+  guideFab.classList.toggle("has-filter", filtered);
+  dockSummary.textContent = filtered ? `当前筛选共展陈 ${total} 件雅匣` : `共展陈 ${total} 件器物雅匣`;
+  if (filtered) {
+    filterBarWrap.style.display = "block";
+    activeFilterText.textContent = `筛选条件（展厅：${boxMat}）— 共展陈 ${total} 件雅匣`;
+  } else {
+    filterBarWrap.style.display = "none";
+  }
+  setupScrollChoreography();
+}
+
+function switchVolume(vol) {
+  activeVolume = vol;
+  const teaTab = document.getElementById("tabTeaBtn");
+  const boxTab = document.getElementById("tabBoxBtn");
+  teaTab.classList.toggle("active", vol === "tea");
+  boxTab.classList.toggle("active", vol === "box");
+  teaTab.setAttribute("aria-selected", String(vol === "tea"));
+  boxTab.setAttribute("aria-selected", String(vol === "box"));
+  const shareUrl = new URL(window.location.href);
+  if (vol === "box") shareUrl.searchParams.set("volume", "box");
+  else shareUrl.searchParams.delete("volume");
+  history.replaceState(history.state, "", shareUrl);
+  document.getElementById("teaDrawerFilters").classList.toggle("hidden", vol !== "tea");
+  document.getElementById("boxDrawerFilters").classList.toggle("hidden", vol !== "box");
+  const mural = document.getElementById("heroMural");
+  mural.classList.toggle("tea-mural", vol === "tea");
+  mural.classList.toggle("box-mural", vol === "box");
+
+  if (vol === "tea") {
+    document.getElementById("gdTitle").textContent = "礼茶导览";
+    document.getElementById("heroSeal").textContent = "岁末茶礼";
+    document.getElementById("heroKicker").textContent = "MING TAI WU · YEAR-END TEA SELECTION";
+    document.getElementById("heroTitle").textContent = "岁末礼茶";
+    document.getElementById("heroPoetic").textContent = "松下点茶处 · 岁寒寄清芬";
+    document.getElementById("heroSub").innerHTML = `以竹、兰、梅、菊、松为题，陈列二十八款岁末礼茶。<strong>各款附选茶小记与冲泡参考。</strong>`;
+    renderHeroStele();
+    renderTeaVolume();
+  } else {
+    document.getElementById("gdTitle").textContent = "礼匣导览";
+    document.getElementById("heroSeal").textContent = "大宋风雅";
+    document.getElementById("heroKicker").textContent = "MING TAI WU · GIFT BOX COLLECTION";
+    document.getElementById("heroTitle").textContent = "十二雅匣";
+    document.getElementById("heroPoetic").textContent = "汴水茶烟里 · 器以载茗香";
+    document.getElementById("heroSub").textContent = "十二款礼匣分陈四厅。朱签、竹编、山水画心与花鸟锦纹，各见匣面的用心。";
+    renderHeroStele();
+    renderBoxVolume();
+  }
+}
+
+document.getElementById("tabTeaBtn").addEventListener("click", () => switchVolume("tea"));
+document.getElementById("tabBoxBtn").addEventListener("click", () => switchVolume("box"));
+
+function resetCurrentFilters() {
+  if (activeVolume === "tea") {
+    teaCat = "all"; teaWho = "all";
+    document.querySelectorAll("#teaCatFilters .f-btn, #teaWhoFilters .f-btn").forEach(b => b.classList.remove("active"));
+    document.querySelector('#teaCatFilters [data-cat="all"]').classList.add("active");
+    document.querySelector('#teaWhoFilters [data-who="all"]').classList.add("active");
+    renderTeaVolume();
+  } else {
+    boxMat = "all";
+    document.querySelectorAll("#boxMatFilters .f-btn").forEach(b => b.classList.remove("active"));
+    document.querySelector('#boxMatFilters [data-mat="all"]').classList.add("active");
+    renderBoxVolume();
+  }
+}
+document.getElementById("resetBtn").addEventListener("click", resetCurrentFilters);
+document.getElementById("inlineResetBtn").addEventListener("click", resetCurrentFilters);
+
+document.querySelectorAll("#teaCatFilters .f-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#teaCatFilters .f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    teaCat = btn.getAttribute("data-cat");
+    renderTeaVolume();
+  });
+});
+document.querySelectorAll("#teaWhoFilters .f-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#teaWhoFilters .f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    teaWho = btn.getAttribute("data-who");
+    renderTeaVolume();
+  });
+});
+document.querySelectorAll("#boxMatFilters .f-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#boxMatFilters .f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    boxMat = btn.getAttribute("data-mat");
+    renderBoxVolume();
+  });
+});
+
+function jumpToHall(id) {
+  closeGuide();
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+  else {
+    resetCurrentFilters();
+    setTimeout(() => {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }, 60);
+  }
+}
+document.querySelectorAll(".j-btn").forEach(btn => {
+  btn.addEventListener("click", () => jumpToHall(btn.getAttribute("data-jump")));
+});
+
+window.addEventListener("scroll", () => {
+  const y = window.scrollY || 0;
+  guideFab.classList.toggle("slim", y > 240);
+}, { passive: true });
+
+// =====================================================
+// 统一宋式博物馆展签弹窗（茶礼五经草木动效 + 雅匣 2x 微距）
+// =====================================================
+const backdrop = document.getElementById("modalBackdrop");
+const modalStage = document.getElementById("modalStage");
+const miPairSelect = document.getElementById("miPairSelect");
+const rcStats = document.getElementById("rcStats");
+const rcVerdict = document.getElementById("rcVerdict");
+const loupeToggle = document.getElementById("loupeToggle");
+const lightbox = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+
+function setPairOptions(options, placeholder, unavailableTitle) {
+  const available = options.length > 0;
+  document.getElementById("rcTitle").textContent = available ? "茶饼礼盒 · 预算试算" : unavailableTitle;
+  miPairSelect.replaceChildren();
+  if (available) miPairSelect.append(new Option(placeholder, ""), ...options);
+  miPairSelect.value = "";
+  miPairSelect.disabled = !available;
+  miPairSelect.classList.toggle("hidden", !available);
+  updatePairCalc();
+}
+
+function updatePairCalc() {
+  const teaMode = modalMode === "tea";
+  const id = miPairSelect.value;
+  const g = teaMode ? activeTea : window.GIFTS.find(g => g.id === id);
+  const b = teaMode ? window.BOXES.find(b => b.id === id) : activeBox;
+  const quoted = !miPairSelect.disabled && canQuotePair(g, b);
+  rcStats.classList.toggle("hidden", !quoted);
+  rcVerdict.textContent = miPairSelect.disabled
+    ? (teaMode ? "仅无外盒、外筒或罐的纸包单饼可另配礼盒。" : "暂无可按此形制试配的单饼。")
+    : "装盒前请核对饼径、厚度和礼盒内托尺寸。";
+  if (!quoted) return;
+
+  const total = g.price + b.price;
+  document.getElementById("rcLbl1").textContent = teaMode ? "礼盒价格" : "茶饼价格";
+  document.getElementById("rcVal1").textContent = money(teaMode ? b.price : g.price);
+  document.getElementById("rcTotal").textContent = money(total);
+  document.getElementById("rcPct").textContent = `${((b.price / total) * 100).toFixed(1)}%`;
+}
+miPairSelect.addEventListener("change", updatePairCalc);
+
+function openTeaModal(g, tierObj) {
+  modalMode = "tea";
+  activeTea = g;
+  document.getElementById("boxInspectTools").classList.remove("hidden");
+  document.getElementById("teaHostBox").classList.remove("hidden");
+  document.getElementById("teaBrewGrid").classList.remove("hidden");
+
+  document.getElementById("miKicker").textContent = `${tierObj.vert} · ${tierObj.name} · ${tierObj.wujing}`;
+  document.getElementById("miTitle").textContent = g.name;
+  document.getElementById("miPrice").textContent = money(g.price);
+  document.getElementById("miHighlight").textContent = (g.pillars || []).join(" · ") || g.brewTag;
+  document.getElementById("miQuote").textContent = g.note;
+  document.getElementById("teaPitchText").textContent = `“${g.reason}”`;
+
+  const bp = BREW_PRESETS[teaCategoryKey(g.cat)] || BREW_PRESETS["红"];
+  document.getElementById("teaBrewGrid").innerHTML = `
+    <div class="bg-item"><strong>茶器</strong>${bp.ware}</div>
+    <div class="bg-item"><strong>水温</strong>${bp.temp}</div>
+    <div class="bg-item"><strong>投茶</strong>${bp.ratio}</div>
+    <div class="bg-item"><strong>出汤建议</strong>${bp.rhythm}</div>
+  `;
+
+  const boxOptions = window.BOXES.filter(b => canQuotePair(g, b))
+    .map(b => new Option(`NO.${b.no} ${b.name} · ${money(b.price)}`, b.id));
+  setPairOptions(boxOptions, "选择礼盒", "本款不另配礼盒");
+
+  document.getElementById("miKv").innerHTML = `
+    <dt>产区山场</dt><dd>${g.origin}</dd>
+    ${g.year ? `<dt>年份工艺</dt><dd>${g.year} · ${g.spec}</dd>` : `<dt>规格</dt><dd>${g.spec}</dd>`}
+    ${g.brewTag ? `<dt>冲泡提示</dt><dd>${g.brewTag}</dd>` : ""}
+    <dt>茶类</dt><dd>${CAT_NAMES[teaCategoryKey(g.cat)] || g.cat}</dd>
+  `;
+
+  const art = resolveRegionalMasterArt(g);
+  document.getElementById("msColor").textContent = tierObj.wujing;
+  document.getElementById("msPath").textContent = "展厅配图";
+
+  const visual = document.getElementById("modalVisual");
+  const photo = window.TEA_REAL_PHOTOS[g.id];
+  const productSrc = photo || (g.img ? `images/${g.img}` : "");
+  visual.innerHTML = `
+    <div class="tea-dual-stage">
+      <div class="tea-prod-slot">
+        <div class="tps-thumb">
+          <span class="tps-badge">${teaCategoryKey(g.cat)}</span>
+          <span class="tps-sub">商品实拍</span>
+          ${productSrc ? `
+            <img class="tps-blur" src="${productSrc}" alt="" aria-hidden="true" onerror="this.style.display='none';">
+            <img class="tps-product-img" src="${productSrc}" alt="${g.name}" onerror="this.style.display='none';">
+          ` : ""}
+        </div>
+        <div class="tps-meta">
+          <div class="tps-kicker">${photo ? "商品实拍" : "商品图"}</div>
+          <div class="tps-name">${g.name}（${g.spec}）</div>
+        </div>
+      </div>
+
+      <div class="master-art-card">
+        <div class="mac-bar">
+          <span>展厅配图 · ${art.motif}</span>
+        </div>
+        <div class="mac-img-wrap" id="teaMasterArtWrap" title="查看展厅配图">
+          <img src="${art.img}" alt="展厅配图 · ${art.motif}">
+        </div>
+        <div class="mac-caption">
+          <span class="mac-title">${tierObj.wujing}</span>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("teaMasterArtWrap").addEventListener("click", () => {
+    lbImg.src = art.img;
+    lbCap.textContent = `展厅配图 · ${tierObj.wujing}`;
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  });
+
+  syncTray();
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+}
+
+function renderBoxModalVisual(b) {
+  const disp = getBoxDisplay(b);
+  const curVIdx = variantSelection[b.id] || 0;
+  const vHtml = (b.variants && b.variants.length)
+    ? `<div class="modal-variants">${b.variants.map((v, idx) => `
+        <button type="button" class="v-pill ${idx === curVIdx ? 'active' : ''}" data-mvidx="${idx}">
+          <i class="v-dot" style="background:${v.dot}"></i>${v.label}
+        </button>`).join("")}
+      </div>`
+    : "";
+
+  const visual = document.getElementById("modalVisual");
+  visual.innerHTML = `
+    <div class="modal-photo-frame ${loupeEnabled ? 'loupe-on' : ''}" id="modalPhotoFrame">
+      <div class="modal-photo-inner" id="modalPhotoInner" style="background:${disp.bg};">
+        <img id="modalMainImg" src="${disp.src}" alt="${b.name}">
+        <div class="loupe-lens" id="loupeLens"></div>
+      </div>
+    </div>
+    ${vHtml}
+  `;
+  document.getElementById("msPath").textContent = disp.label || "礼匣实拍";
+
+  const inner = document.getElementById("modalPhotoInner");
+  const img = document.getElementById("modalMainImg");
+  const lens = document.getElementById("loupeLens");
+  inner.addEventListener("click", () => { if (!loupeEnabled) openLightbox(); });
+  inner.addEventListener("mousemove", e => {
+    if (!loupeEnabled) return;
+    const rect = inner.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const zoom = 2.2;
+    lens.style.display = "block";
+    lens.style.left = `${x - 74}px`;
+    lens.style.top = `${y - 74}px`;
+    lens.style.backgroundImage = `url("${img.src}")`;
+    lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+    lens.style.backgroundPosition = `${-(x * zoom - 74)}px ${-(y * zoom - 74)}px`;
+  });
+  inner.addEventListener("mouseleave", () => { lens.style.display = "none"; });
+  visual.querySelectorAll("[data-mvidx]").forEach(btn => {
+    btn.addEventListener("click", ev => selectVariant(b.id, Number(btn.getAttribute("data-mvidx")), ev));
+  });
+}
+
+function openBoxModal(b) {
+  modalMode = "box";
+  activeBox = b;
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  document.getElementById("boxInspectTools").classList.remove("hidden");
+  document.getElementById("teaHostBox").classList.add("hidden");
+  document.getElementById("teaBrewGrid").classList.add("hidden");
+
+  document.getElementById("miKicker").textContent = `NO.${b.no} · ${b.month} · ${b.mat}`;
+  document.getElementById("miTitle").textContent = b.name;
+  document.getElementById("miPrice").textContent = money(b.price);
+  document.getElementById("miHighlight").textContent = b.highlight;
+  document.getElementById("miQuote").textContent = b.reason;
+  document.getElementById("msColor").textContent = `器物雅色 · ${b.colorName}`;
+
+  const teaOptions = window.GIFTS.filter(g => canQuotePair(g, b))
+    .map(g => new Option(`${g.name} · ${money(g.price)}`, g.id));
+  setPairOptions(teaOptions, "选择单饼", "本款不提供单饼试配");
+
+  document.getElementById("miKv").innerHTML = `
+    <dt>工艺形制</dt><dd>${b.craft}</dd>
+    <dt>形制参考</dt><dd>${CAKE_BOX_OPTIONS[b.id]?.shape || "未标注茶饼内托"}</dd>
+    <dt>随匣物品</dt><dd>${b.includes}</dd>
+    <dt>茶尽匣留</dt><dd>${b.reuse}</dd>
+  `;
+
+  renderBoxModalVisual(b);
+  syncTray();
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+}
+
+function closeModal() {
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+}
+
+function openLightbox() {
+  if (modalMode === "box" && activeBox) {
+    const disp = getBoxDisplay(activeBox);
+    lbImg.src = disp.src;
+    lbCap.textContent = `NO.${activeBox.no} ${activeBox.name}${disp.label ? " · " + disp.label : ""} — ${activeBox.highlight}`;
+  } else if (modalMode === "tea" && activeTea) {
+    const wj = WUJING_ART[activeTea.tier] || WUJING_ART[1];
+    lbImg.src = wj.img;
+    lbCap.textContent = `${activeTea.name} · 展厅配图`;
+  } else return;
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+function closeLightbox() { lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true"); }
+document.getElementById("fullViewBtn").addEventListener("click", openLightbox);
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+
+loupeToggle.addEventListener("click", () => {
+  loupeEnabled = !loupeEnabled;
+  loupeToggle.classList.toggle("active", loupeEnabled);
+  const mf = document.getElementById("modalPhotoFrame");
+  if (mf) mf.classList.toggle("loupe-on", loupeEnabled);
+  const lens = document.getElementById("loupeLens");
+  if (lens && !loupeEnabled) lens.style.display = "none";
+});
+
+document.getElementById("lightDay").addEventListener("click", () => {
+  modalStage.classList.remove("warm-tea-light");
+  document.getElementById("lightDay").classList.add("active");
+  document.getElementById("lightWarm").classList.remove("active");
+});
+document.getElementById("lightWarm").addEventListener("click", () => {
+  modalStage.classList.add("warm-tea-light");
+  document.getElementById("lightWarm").classList.add("active");
+  document.getElementById("lightDay").classList.remove("active");
+});
+
+document.getElementById("copyPitchBtn").addEventListener("click", () => {
+  if (!activeTea) return;
+  const text = `【茗苔坞 · 茶品小记】${activeTea.name}（${money(activeTea.price)}）｜${activeTea.origin}｜${activeTea.reason}`;
+  try { navigator.clipboard && navigator.clipboard.writeText(text); } catch (e) {}
+  const btn = document.getElementById("copyPitchBtn");
+  btn.textContent = "已复制 ✓";
+  setTimeout(() => { btn.textContent = "复制送礼介绍"; }, 2000);
+});
+
+document.getElementById("miPickBtn").addEventListener("click", () => {
+  if (modalMode === "tea" && activeTea) toggleTeaPick(activeTea.id);
+  else if (modalMode === "box" && activeBox) toggleBoxPick(activeBox.id);
+});
+document.getElementById("modalClose").addEventListener("click", closeModal);
+backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeLightbox(); closeModal(); closeGuide(); closeCheckout(); }
+});
+
+function renderCheckoutLines() {
+  const host = document.getElementById("checkoutLines");
+  const totalEl = document.getElementById("checkoutTotal");
+  const rows = [];
+  let total = 0;
+  giftOrderLines().forEach(line => {
+    const product = line.type === "tea"
+      ? window.GIFTS.find(g => g.id === line.id)
+      : window.BOXES.find(b => b.id === line.id);
+    if (!product) return;
+    const variant = line.type === "box" ? line.variant : "";
+    const row = document.createElement("div");
+    row.className = "checkout-line";
+    const label = document.createElement("div");
+    label.className = "checkout-line-name";
+    label.textContent = `${product.name}${variant ? " · " + variant : ""}`;
+    const qty = document.createElement("input");
+    qty.className = "checkout-line-qty";
+    qty.type = "number";
+    qty.min = "1";
+    qty.max = "99";
+    qty.step = "1";
+    qty.value = String(line.qty);
+    qty.setAttribute("aria-label", `${product.name}数量`);
+    qty.addEventListener("change", () => updatePickedQty(line.type, line.id, qty.value, qty));
+    const lineTotal = Number(product.price) * line.qty;
+    total += lineTotal;
+    const price = document.createElement("div");
+    price.className = "checkout-line-price";
+    price.textContent = money(lineTotal);
+    row.append(label, qty, price);
+    rows.push(row);
+  });
+  host.replaceChildren(...rows);
+  totalEl.textContent = money(total);
+}
+
+function openCheckout() {
+  if (!pickedTeaIds.size && !pickedBoxIds.size) return;
+  giftOrderRequestId = "";
+  document.getElementById("giftOrderForm").reset();
+  document.getElementById("checkoutStatus").textContent = "";
+  document.getElementById("checkoutStatus").classList.remove("success");
+  document.getElementById("checkoutSubmit").disabled = false;
+  document.getElementById("checkoutSubmit").textContent = "提交订单";
+  renderCheckoutLines();
+  const backdrop = document.getElementById("checkoutBackdrop");
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+}
+
+function closeCheckout() {
+  if (giftOrderSubmitting) return;
+  const backdrop = document.getElementById("checkoutBackdrop");
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+}
+
+function giftRequestId() {
+  if (!giftOrderRequestId) {
+    const token = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    giftOrderRequestId = `gift-${token}`;
+  }
+  return giftOrderRequestId;
+}
+
+async function submitGiftOrder(ev) {
+  ev.preventDefault();
+  if (window.PUBLIC_SHOWROOM_ONLY) {
+    const status = document.getElementById("checkoutStatus");
+    status.classList.remove("success");
+    status.textContent = "此 H5 仅供浏览展示；可复制选品清单后通过微信联系店铺。";
+    return;
+  }
+  if (giftOrderSubmitting) return;
+  const items = giftOrderLines();
+  if (!items.length) return;
+  const form = document.getElementById("giftOrderForm");
+  const data = new FormData(form);
+  const submit = document.getElementById("checkoutSubmit");
+  const status = document.getElementById("checkoutStatus");
+  status.classList.remove("success");
+  status.textContent = "正在核价并提交…";
+  giftOrderSubmitting = true;
+  submit.disabled = true;
+  submit.textContent = "提交中…";
+  try {
+    const response = await fetch("/api/client/gift-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        client_request_id: giftRequestId(),
+        customer_name: String(data.get("customer_name") || "").trim(),
+        phone: String(data.get("phone") || "").trim(),
+        note: String(data.get("note") || "").trim(),
+        items
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const detail = result.detail;
+      throw new Error(typeof detail === "string" ? detail : (detail && detail.message) || "提交失败，请稍后重试");
+    }
+    pickedTeaIds.clear(); pickedBoxIds.clear();
+    Object.keys(pickedTeaQty).forEach(k => delete pickedTeaQty[k]);
+    Object.keys(pickedBoxQty).forEach(k => delete pickedBoxQty[k]);
+    giftOrderRequestId = "";
+    syncTray();
+    document.getElementById("checkoutLines").textContent = (result.items || []).map(item => `${item.name} × ${item.qty}`).join("；") || "订单商品已提交";
+    document.getElementById("checkoutTotal").textContent = money(result.receivable || 0);
+    status.classList.add("success");
+    status.textContent = `订单已提交，等待店员核实库存并联系您确认。订单号 ${result.order_no}，应收 ${money(result.receivable)}。提交尚不代表已付款。`;
+    submit.textContent = "已提交";
+  } catch (err) {
+    status.textContent = err.message || "网络异常，订单未能提交；清单仍保留。";
+    submit.disabled = false;
+    submit.textContent = "重试提交";
+  } finally {
+    giftOrderSubmitting = false;
+  }
+}
+
+document.getElementById("trayOrder").addEventListener("click", openCheckout);
+document.getElementById("checkoutClose").addEventListener("click", closeCheckout);
+document.getElementById("checkoutCancel").addEventListener("click", closeCheckout);
+document.getElementById("checkoutBackdrop").addEventListener("click", e => { if (e.target.id === "checkoutBackdrop") closeCheckout(); });
+document.getElementById("giftOrderForm").addEventListener("submit", submitGiftOrder);
+document.getElementById("giftOrderForm").addEventListener("input", () => { if (!giftOrderSubmitting) giftOrderRequestId = ""; });
+
+document.getElementById("trayClear").addEventListener("click", () => {
+  pickedTeaIds.clear();
+  pickedBoxIds.clear();
+  Object.keys(pickedTeaQty).forEach(k => delete pickedTeaQty[k]);
+  Object.keys(pickedBoxQty).forEach(k => delete pickedBoxQty[k]);
+  giftOrderRequestId = "";
+  syncTray();
+});
+document.getElementById("trayCopy").addEventListener("click", () => {
+  const teas = window.GIFTS.filter(g => pickedTeaIds.has(g.id));
+  const boxes = window.BOXES.filter(b => pickedBoxIds.has(b.id));
+  if (!teas.length && !boxes.length) return;
+  const lines = ["【茗苔坞 · 岁末备选礼单】"];
+  if (teas.length) {
+    lines.push("— 甄选礼茶 —");
+    teas.forEach((g, i) => lines.push(`${i + 1}. ${g.name}（${money(g.price)}）｜${g.origin}`));
+  }
+  if (boxes.length) {
+    lines.push("备选礼匣（未与茶品配对）");
+    boxes.forEach((b, i) => {
+      const v = getActiveVariant(b);
+      lines.push(`${i + 1}. NO.${b.no} ${b.name}${v ? "（" + v.label + "）" : ""}（${money(b.price)}）`);
+    });
+  }
+  const sum = teas.reduce((s, g) => s + g.price, 0) + boxes.reduce((s, b) => s + b.price, 0);
+  lines.push(`——————————————`, `总计 ${teas.length + boxes.length} 件，预算合计：${money(sum)}`);
+  try { navigator.clipboard && navigator.clipboard.writeText(lines.join("\n")); } catch (e) {}
+  const btn = document.getElementById("trayCopy");
+  btn.textContent = "已复制礼单 ✓";
+  setTimeout(() => { btn.textContent = "复制备选礼单"; }, 2400);
+});
+
+// 初始化启动
+initAllCounts();
+switchVolume(new URLSearchParams(window.location.search).get("volume") === "box" ? "box" : "tea");
+</script>
+</body>
+</html>
