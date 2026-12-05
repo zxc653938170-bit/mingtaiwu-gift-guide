@@ -938,20 +938,17 @@ footer.dark-footer {
   .museum-modal.tea-modal .tea-prod-slot { background: rgba(251, 248, 241, 0.94); }
   .museum-modal.tea-modal.warm-mobile-room .tea-prod-slot { background: rgba(248, 241, 225, 0.97); border-color: rgba(130, 99, 54, 0.42); }
   .museum-modal.tea-modal.warm-mobile-room .tps-thumb {
-    background: radial-gradient(ellipse 74% 88% at 50% 42%, #655943 0%, #45483a 62%, #292e27 100%);
-    border-color: rgba(175, 145, 88, 0.72);
-    box-shadow: 0 8px 20px rgba(38, 34, 26, 0.18), inset 0 0 0 1px rgba(245, 231, 199, 0.08);
-  }
-  .museum-modal.tea-modal.warm-mobile-room .tps-thumb::after {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(221, 194, 142, 0.56);
-    pointer-events: none;
-    z-index: 3;
+    background: radial-gradient(ellipse 82% 110% at 50% 46%, #e3e5dc 0%, #d1d8d0 72%, #c2ccc5 100%);
+    border-color: rgba(117, 130, 119, 0.58);
+    box-shadow: 0 6px 16px rgba(43, 52, 45, 0.12);
   }
   .museum-modal.tea-modal.warm-mobile-room .tps-thumb .tps-blur { display: none; }
-  .museum-modal.tea-modal.warm-mobile-room .tps-thumb .tps-product-img { filter: none; }
+  .museum-modal.tea-modal.warm-mobile-room .tps-thumb .tps-product-img {
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    filter: none;
+  }
   .museum-modal.tea-modal.warm-mobile-room .modal-stage { border-bottom-color: rgba(130, 99, 54, 0.32); }
 }
 
