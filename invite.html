@@ -93,6 +93,19 @@ html, body {
   background: linear-gradient(180deg, rgba(28, 25, 21, 0) 0%, #1c1915 35%);
   pointer-events: none;
 }
+@media (max-width: 480px) {
+  .bg-photo {
+    height: min(82%, 96.45vw);
+    object-fit: contain;
+    object-position: center top;
+    animation: none;
+  }
+  .bg-bottom-fill {
+    top: min(82%, 96.45vw);
+    height: auto;
+    background: linear-gradient(180deg, rgba(28, 25, 21, 0) 0%, rgba(28, 25, 21, 0.62) 42%, #1c1915 100%);
+  }
+}
 
 /* 飘浮金尘画布 */
 .dust-canvas {
