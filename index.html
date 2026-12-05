@@ -921,17 +921,23 @@ footer.dark-footer {
 .tps-name { font-family: var(--font-shoujin); font-size: 16.5px; color: var(--ink); }
 @media (max-width: 700px) {
   .museum-modal.tea-modal {
-    background-color: var(--surface);
-    background-image: linear-gradient(rgba(251, 248, 241, 0.78), rgba(251, 248, 241, 0.78)), var(--hall-art-image);
+    background-color: #f1efe5;
+    background-image: linear-gradient(155deg, #e8e7dc 0%, #f5f2e9 52%, #e2dfd2 100%);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: scroll;
   }
+  .museum-modal.tea-modal.warm-mobile-room {
+    background-color: #e8dfca;
+    background-image: radial-gradient(ellipse 120% 75% at 50% 4%, #f4e7ce 0%, #ead9b8 54%, #d8c39d 100%);
+  }
   .museum-modal.tea-modal .modal-stage,
   .museum-modal.tea-modal .modal-info { background: transparent; }
   .museum-modal.tea-modal .master-art-card { display: none; }
   .museum-modal.tea-modal .tea-prod-slot { background: rgba(251, 248, 241, 0.94); }
+  .museum-modal.tea-modal.warm-mobile-room .tea-prod-slot { background: rgba(248, 241, 225, 0.97); border-color: rgba(130, 99, 54, 0.42); }
+  .museum-modal.tea-modal.warm-mobile-room .modal-stage { border-bottom-color: rgba(130, 99, 54, 0.32); }
 }
 
 .tps-tip { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
@@ -2461,7 +2467,7 @@ function openTeaModal(g, tierObj) {
 
   const art = resolveRegionalMasterArt(g);
   museumModal.classList.add("tea-modal");
-  museumModal.style.setProperty("--hall-art-image", `url("${art.img}")`);
+  museumModal.classList.toggle("warm-mobile-room", modalStage.classList.contains("warm-tea-light"));
   document.getElementById("msColor").textContent = tierObj.wujing;
   document.getElementById("msPath").textContent = "展厅配图";
 
@@ -2560,7 +2566,7 @@ function openBoxModal(b) {
   modalMode = "box";
   activeBox = b;
   museumModal.classList.remove("tea-modal");
-  museumModal.style.removeProperty("--hall-art-image");
+  museumModal.classList.remove("warm-mobile-room");
   if (animFrameId) cancelAnimationFrame(animFrameId);
   document.getElementById("boxInspectTools").classList.remove("hidden");
   document.getElementById("teaHostBox").classList.add("hidden");
@@ -2625,11 +2631,13 @@ loupeToggle.addEventListener("click", () => {
 
 document.getElementById("lightDay").addEventListener("click", () => {
   modalStage.classList.remove("warm-tea-light");
+  museumModal.classList.remove("warm-mobile-room");
   document.getElementById("lightDay").classList.add("active");
   document.getElementById("lightWarm").classList.remove("active");
 });
 document.getElementById("lightWarm").addEventListener("click", () => {
   modalStage.classList.add("warm-tea-light");
+  museumModal.classList.add("warm-mobile-room");
   document.getElementById("lightWarm").classList.add("active");
   document.getElementById("lightDay").classList.remove("active");
 });
